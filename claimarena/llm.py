@@ -34,6 +34,7 @@ class AIClient:
     def __init__(self, model: str, client, thinking: str | None = None):
         self.model, self.client, self.thinking = model, client, thinking
         self.calls = self.tokens_in = self.tokens_out = 0  # measured, not estimated
+        self.last_problem = ""  # a short code such as "401", never the full message
         self._lock = threading.Lock()
 
     @classmethod
@@ -53,7 +54,9 @@ class AIClient:
         try:
             reply = self.client.chat.completions.create(model=self.model, messages=messages, **extra)
         except Exception as error:
+            self.last_problem = str(getattr(error, "status_code", "") or type(error).__name__)
             raise AIUnavailable(str(error)) from error
+        self.last_problem = ""
         usage = getattr(reply, "usage", None)
         with self._lock:
             self.calls += 1

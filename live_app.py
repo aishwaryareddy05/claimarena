@@ -102,9 +102,11 @@ def run(key: str, edits: list[dict], send) -> None:
         send("claim", view(raw))
     c = Claim.model_validate(raw)
     case = arena.discuss(c, tell=send)
+    if case.problem:  # an unfinished discussion says nothing about the team's skill
+        return send("problem", dict(text=private(AIUnavailable(f"{case.problem} Code: {arena.ai.last_problem or 'none'}"))))
     plan, stopped = item["plan"], case.verdict.action != "looks_fine"
     trick = plan.trick if plan else item.get("trick", "")
-    if not case.problem and not (PUBLIC and item["kind"] == "own"):  # an unfinished discussion says nothing about the team's skill
+    if not (PUBLIC and item["kind"] == "own"):
         arena.record(c, item["kind"], trick, case)
     if item["kind"] == "fake":
         send("reveal", dict(kind="fake", trick=trick, stopped=stopped, changes=what_changed(item["before"], plan.edits) if plan else []))
@@ -182,7 +184,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             return self.reply(200, PAGE, "text/html")
         if self.path == "/api/state":
-            return self.json(dict(ai=arena.ai.model.split("/")[-1] if arena.ai else "", score=arena.score()))
+            problem = arena.ai.last_problem if arena.ai else "no key"
+            usable = arena.ai and not (PUBLIC and problem in ("401", "402", "403", "404", "412"))  # a new key restarts the server
+            return self.json(dict(ai=arena.ai.model.split("/")[-1] if usable else "", problem=problem, score=arena.score()))
         self.json(dict(error="Not found"), 404)
 
     def do_POST(self):
