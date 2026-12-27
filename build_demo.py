@@ -19,7 +19,7 @@ SHOW = [("exam2", "CA-049", STOPPED, "The test for the wrong illness", ""),
         ("fresh", 21, FAILED, "A fake that got through", "This claim was changed by the Fraudster: the bill charges for 4 days of medicine, but the record shows 5. Nobody compared the two.")]
 
 
-LIVE_SERVER = "https://claimarena-live.onrender.com"  # the address of the public live server. Empty: the page only replays saved discussions
+LIVE_SERVER = ""  # the address of the public live server. Empty: the page only replays saved discussions
 
 
 def training() -> dict:
