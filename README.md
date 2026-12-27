@@ -19,7 +19,7 @@ They question each other, change their minds and vote. **A person always makes t
 
 ## 📌 Table of contents
 
-[Problem](#-the-problem) · [Overview](#-high-level-overview) · [System architecture](#-system-architecture) · [Request flow](#-end-to-end-request-flow) · [Agent roles](#-agent-roles) · [Inside the discussion](#-inside-the-discussion) · [Components](#-component-architecture) · [Learning](#-how-it-learns) · [Evaluation](#-evaluation) · [Results](#-results) · [Quick start](#-quick-start) · [Decisions](#-design-decisions) · [Roadmap](#-roadmap)
+[Problem](#-the-problem) · [Overview](#-high-level-overview) · [System architecture](#-system-architecture) · [Request flow](#-end-to-end-request-flow) · [Agent roles](#-agent-roles) · [Inside the discussion](#-inside-the-discussion) · [Components](#-component-architecture) · [Learning](#-how-it-learns) · [Evaluation](#-evaluation) · [Results](#-results) · [Quick start](#-quick-start) · [Decisions](#%EF%B8%8F-design-decisions) · [Roadmap](#%EF%B8%8F-roadmap)
 
 ---
 
