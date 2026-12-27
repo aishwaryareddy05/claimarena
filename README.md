@@ -8,7 +8,7 @@ They question each other, change their minds and vote. **A person always makes t
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![LLM](https://img.shields.io/badge/LLM-DeepSeek_V4.1_Flash-black.svg)
 ![Pattern model](https://img.shields.io/badge/pattern_model-random_forest-0b7a5c.svg)
-![Tests](https://img.shields.io/badge/tests-57_passing-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-58_passing-brightgreen.svg)
 ![Data](https://img.shields.io/badge/claims-all_invented-orange.svg)
 
 ### 🔗 [Open the demo](https://aishwaryareddy05.github.io/claimarena/) and watch saved discussions
@@ -426,7 +426,7 @@ claimarena/
 ├── data/                  # 50 invented claims, answer key, trained model
 ├── results/               # Every saved discussion and score
 ├── docs/                  # Hosted demo and notes on the first version
-└── tests/                 # 57 tests
+└── tests/                 # 58 tests
 ```
 
 ---
@@ -457,7 +457,15 @@ python live_app.py           # opens http://localhost:8420
 | `python evaluate.py` | Scores the saved discussions | No |
 | `python prove_model.py` | Opens the pattern model, follows one tree, trains it again | No |
 | `python build_demo.py` | Rebuilds the hosted demo, `docs/index.html` | No |
-| `python -m pytest` | Runs the 57 tests | No |
+| `python -m pytest` | Runs the 58 tests | No |
+
+### Put the live team online
+
+The key must stay on a server, never in the web page. `render.yaml` sets up a free [Render](https://render.com) server.
+The GitHub page then calls that server, and shows saved discussions while it wakes up.
+
+A public server accepts only that one website, allows 120 claims a day and 12 an hour for each visitor, hides error details, and does not
+save lessons. The counts start again if the server restarts, so use a separate AI key with little credit.
 
 ---
 
