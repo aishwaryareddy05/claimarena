@@ -1,0 +1,5121 @@
+[
+ {
+  "claim_id": "CA-031",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The patient is recorded as a 58-year-old man, yet the discharge summary describes a mother and newborn being discharged well, which cannot be the same patient."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 2 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill B-4640 for Uday Sample, dated 7 July 2026, charges four days and Rs 116,000 total, including leg X-ray Rs 1,500 and fracture fixation surgery Rs 95,700. Ledger copy matches; policy ran 1 January 2023 to 31 December 2027; maths and dates pass.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "B-4640"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-07-07"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Uday Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.total",
+      "value": 116000
+     },
+     {
+      "path": "bill.items.3.item",
+      "value": "Leg X-ray"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Uday Sample was admitted 3 July for a leg fracture and discharged 7 July after fixation surgery; medicines and nursing cover 3–6 July, and X-ray supports fracture. Yet the discharge note says mother and newborn are well and refers to a children's clinic — that clashes with the leg fracture. The day counter confirms the stay is covered.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Uday Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-07-03"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Leg fracture"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-07-07"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Leg fracture"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Fracture fixation surgery"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My papers are empty; I only ran the past-claim search and the pattern model. Neither flagged anything: no shared phone, bank, bill number or vital signs across 19 other claims, and a risk score of 2 out of 100. I have nothing to compare yet, so I will wait for the rest of you.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Uday Sample, a 58-year-old man. But the discharge summary in my file says the mother and newborn are well and gives a children's clinic follow-up. Those cannot both describe this admission. The name matches on every document.",
+    "opinion": "investigate",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Patient Defender",
+    "text": "My bill records no age or gender, so I cannot test the 58-year-old fact against it. Nothing in my papers explains the mother-and-newborn note; the hospital should correct the discharge summary.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Patient Defender and Bill Reader are right: my papers show a leg fracture fixed 3 July to 7 July, and nothing in my file explains the mother-and-newborn note. The stay, medicines, nursing chart and X-ray all fit the fracture, so the discharge note is the odd one out. Let us ask the hospital to reissue the discharge summary.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, the clash is real: one note cannot describe both a 58-year-old man with a leg fracture and a mother with a newborn. My search shows nothing shared with the 19 other claims. A hospital-corrected discharge summary would settle it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Medical Reviewer",
+    "text": "Agreed. The leg fracture papers all fit; only the mother-and-newborn note is out of place. A corrected discharge summary from the hospital settles it, and nobody is accused.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask for a document. The records show a 58-year-old man admitted 3 July and discharged 7 July after a leg fracture fixation, but the discharge summary describes a mother and newborn being well, which does not match. That mismatch is the fact that settled it.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The patient is recorded as a 58-year-old man, yet the discharge summary describes a mother and newborn being discharged well, which cannot be the same patient.",
+    "evidence": [
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+     }
+    ],
+    "found_by": "ai",
+    "needs": "A corrected discharge summary from the hospital"
+   }
+  ],
+  "message": "To: Billing desk, Lakeview Test Hospital\nAbout: Claim CA-031, bill B-4640\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The patient is recorded as a 58-year-old man, yet the discharge summary describes a mother and newborn being discharged well, which cannot be the same patient.\n   Document needed: A corrected discharge summary from the hospital\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "A corrected discharge summary from the hospital",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 12197,
+   "tokens_out": 6536,
+   "seconds": 26
+  }
+ },
+ {
+  "claim_id": "CA-032",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill D-4470 for Kabir Sample totals Rs 36,000, dated 12 July 2026, charging 3 days and a Rs 20,400 procedures/supplies/monitoring line. Hospital ledger copy matches Rs 36,000; policy 1 March 2023–31 December 2027 fits. Maths and dates check out.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "D-4470"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Kabir Sample"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-07-12"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 3,
+        "rate": 3000,
+        "amount": 9000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 3,
+        "rate": 800,
+        "amount": 2400
+       },
+       {
+        "item": "Medicines",
+        "qty": 3,
+        "rate": 900,
+        "amount": 2700
+       },
+       {
+        "item": "Blood culture",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 20400,
+        "amount": 20400
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 36000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Patient Kabir Sample was admitted 9 July with typhoid and discharged 12 July, treated with IV ceftriaxone and fluids on 9–11 July. Blood culture supports typhoid and malaria was negative; my day counter says medicines and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Kabir Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-07-09"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Typhoid"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-07-12"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Typhoid"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "IV antibiotics"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My search of 19 past claims found no shared phone, bank account, bill number or vital signs. The pattern model gave no warning, risk score 3 out of 100. My first impression is that this looks fine, but I have nothing yet to compare with your papers.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Kabir Sample, 39, male, and the policy is in his name. The name check confirms the name is the same on every document. The written note slots I hold are empty, so I have nothing yet to compare with the bill or clinical records.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Kabir Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 39
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Kabir Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Your 9 to 12 July stay fits my bill exactly: 3 days room and nursing, 3 doctor visits and 3 medicine days at Rs 900 each, matching treatment on 9–11 July. Blood culture charge of Rs 1,500 also lines up with your typhoid finding.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Your bill dates and medicine days fit my records: admission 9 July, discharge 12 July, with IV ceftriaxone and fluids on 9–11 July. The blood culture supports typhoid, and the day counter confirms full coverage of the stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "Bill Reader and Medical Reviewer, your matching dates, three-day count and treatment window leave me no clash to test. Nothing in the shared facts pulls against the others, so my opinion stays looks_fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Nothing in my papers pulls against the bill or the clinical notes. The patient is Kabir Sample, 39, male, and the policy is in his own name, so I see no reason to doubt this claim.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The claim was marked as looking fine. The bill for Rs 36,000 dated 12 July matches the 9 to 12 July hospital stay for typhoid and the treatment records, and the policy was active. No facts were found to clash.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11792,
+   "tokens_out": 3136,
+   "seconds": 16
+  }
+ },
+ {
+  "claim_id": "CA-033",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "Admission form gives 2 May 2026 as the admission date, while the discharge summary and all medicine and nursing entries give 16 July 2026."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 4 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill A-4538 for Omkar Sample dated 21 July covers 5 days, Rs 69,000 total; hospital ledger copy agrees. Policy 1 July 2023 to 31 Dec 2027, sum insured Rs 500,000. Maths and dates fit; the Rs 44,000 procedures line is lump sum.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "A-4538"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-07-21"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Omkar Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 5
+     },
+     {
+      "path": "bill.total",
+      "value": 69000
+     },
+     {
+      "path": "hospital_ledger_copy.total",
+      "value": 69000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "My admission form says Omkar Sample was admitted on 2 May for pneumonia, but my discharge summary says the stay ran 16 to 21 July, and medicines and nursing notes run 16 to 20 July. That date on the admission form does not fit. The rest hangs together: chest X-ray supports pneumonia, IV antibiotics and oxygen given daily.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-05-02"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-07-16"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims. The pattern model raised no warning; its risk score is only 4 out of 100.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "I hold the patient's own details: Omkar Sample, a 61-year-old man, and the policy names him as the insured. My name check found the same name on every document, with no warning. That is all I have so far, so I have nothing to weigh against yet.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Omkar Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 61
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Omkar Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "My bill charges five days ending 21 July, which fits the 16 July admission, not 2 May. So the admission form date is the one that needs hospital confirmation.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Agreed, Bill. My discharge summary, medicine record and nursing chart all point to 16 July, so the 2 May date on the admission form is the only outlier. Hospital should confirm which date is right.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "Nothing in my past-claim search links to either 2 May or 16 July, so it cannot settle the date clash. With the bill, discharge summary, medicines and nursing notes all on 16 July, asking the hospital to confirm the admission form date is the right step.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers only confirm the patient is Omkar Sample, 61, and the policy names him as insured, so they cannot settle the date. Since four records point to 16 July and only the admission form says 2 May, asking the hospital to confirm is fair and accuses nobody.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask the hospital to confirm the admission date. The admission form says 2 May 2026, while the discharge summary, medicine entries and nursing notes all say 16 July 2026, and the bill fits 16 July.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "Admission form gives 2 May 2026 as the admission date, while the discharge summary and all medicine and nursing entries give 16 July 2026.",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-05-02"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-07-16"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Hospital-confirmed admission form showing the correct admission date"
+   }
+  ],
+  "message": "To: Billing desk, Sunrise Test Hospital\nAbout: Claim CA-033, bill A-4538\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. Admission form gives 2 May 2026 as the admission date, while the discharge summary and all medicine and nursing entries give 16 July 2026.\n   Document needed: Hospital-confirmed admission form showing the correct admission date\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Hospital-confirmed admission form showing the correct admission date",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11879,
+   "tokens_out": 2708,
+   "seconds": 16
+  }
+ },
+ {
+  "claim_id": "CA-034",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill D-4368, dated 26 July 2026, covers four days: room Rs 12,000, doctor visits Rs 3,200, medicines Rs 3,600, leg X-ray Rs 1,500, fracture fixation surgery Rs 100,700; total Rs 121,000. Ledger matches. Policy 1 September 2023 to 31 December 2027; maths and dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "D-4368"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-07-26"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 4,
+        "rate": 3000,
+        "amount": 12000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 4,
+        "rate": 800,
+        "amount": 3200
+       },
+       {
+        "item": "Medicines",
+        "qty": 4,
+        "rate": 900,
+        "amount": 3600
+       },
+       {
+        "item": "Leg X-ray",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Fracture fixation surgery",
+        "qty": 1,
+        "rate": 100700,
+        "amount": 100700
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 121000
+     },
+     {
+      "path": "hospital_ledger_copy.total",
+      "value": 121000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "My papers show Deepak Demo admitted 22 July for a leg fracture, discharged 26 July after fracture fixation surgery. Painkiller and antibiotic injections ran 22 to 25 July, nursing chart covers the same days, and the 22 July leg X-ray supports the fracture. My day counter says medicines and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Deepak Demo"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-07-22"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Leg fracture"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-07-26"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Leg fracture"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Fracture fixation surgery"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My side is clear: the past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning, scoring only 3 out of 100. I have no claim papers of my own, so I'll test your facts against the others as you speak.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Deepak Demo, 35, male, and the policy is held in the same name. The name check found the name the same on every document. My notes are otherwise blank, so I have nothing to compare yet.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Deepak Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 35
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Deepak Demo"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Your 22 to 26 July stay fits my four charged days and the 26 July bill date exactly. Nothing on my side clashes with anyone.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Your four charged days match my papers exactly: admitted 22 July, discharged 26 July, with injections and nursing entries on 22 to 25 July. The leg X-ray and fracture fixation surgery also fit the fracture diagnosis, so nothing clashes on my side either.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Bill Reader",
+    "text": "Your four charged days and Medical Reviewer's 22 to 26 July stay can both be true — they describe the same stay. My search found no shared identifiers, so I see no clash to settle.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers confirm the patient is Deepak Demo, 35, male, with the policy in the same name, and the name check matched on every document. Nothing on my side clashes with the 22 to 26 July stay or the Rs 121,000 bill, so I see no open problem.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine because no two facts clash. Bill D-4368 dated 26 July covers four days and Rs 121,000, matching the 22 to 26 July stay and ledger, while the policy dates and patient name also fit.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11883,
+   "tokens_out": 3269,
+   "seconds": 18
+  }
+ },
+ {
+  "claim_id": "CA-035",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The bill charges Rs 68,100 for knee replacement surgery, but the discharge summary records gallbladder removal surgery."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill A-4589 for Radha Demo, dated 30 July 2026, charges 2 days and totals Rs 79,000, including knee replacement at Rs 68,100. The hospital's ledger copy matches exactly; policy dates fit, and bill maths and dates show no warning.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "A-4589"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-07-30"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Radha Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 2
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 2,
+        "rate": 3000,
+        "amount": 6000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 2,
+        "rate": 800,
+        "amount": 1600
+       },
+       {
+        "item": "Medicines",
+        "qty": 2,
+        "rate": 900,
+        "amount": 1800
+       },
+       {
+        "item": "Abdominal ultrasound",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Knee replacement surgery",
+        "qty": 1,
+        "rate": 68100,
+        "amount": 68100
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 79000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Radha Demo was admitted on 28 July for gallstones, had gallbladder removal surgery, and was discharged on 30 July. The 28 July ultrasound supports gallstones, and medicines and nursing notes cover 28–29 July; the day counter confirms full stay coverage.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-07-28"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Gallstones"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-07-30"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Gallstones"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Gallbladder removal surgery"
+     },
+     {
+      "path": "lab_reports.0.date",
+      "value": "2026-07-28"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "I checked the 19 other claims and found no shared phone, bank account, bill number or vital signs. The pattern model raised no warning, risk score 3 out of 100. That is only a first impression until I hear what the rest of you hold.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Radha Demo, a 54-year-old woman, and the policy is in her name. The name check found her name the same on every document. My notes are otherwise blank, so I have nothing to compare yet.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Radha Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 54
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Radha Demo"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, your discharge summary says gallbladder removal, but my bill's Rs 68,100 surgery line is knee replacement. I also see no gallbladder surgery charge at all. Those two can't both be right.",
+    "opinion": "investigate",
+    "before": "looks_fine",
+    "evidence": [
+     {
+      "path": "bill.items.4.item",
+      "value": "Knee replacement surgery"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Gallbladder removal surgery"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "My admission form, discharge summary and ultrasound all point to gallstones and gallbladder removal; no knee condition appears anywhere in my records. The Rs 68,100 knee replacement line does not fit, so the hospital should clarify the bill.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "Bill Reader, your knee-replacement line and Medical Reviewer’s gallbladder surgery are a genuine mismatch, not a billing-math warning. My search found no shared identifiers or pattern warning, so this looks like a documentation problem; the hospital’s itemised bill or operation note should settle it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "I agree with the Medical Reviewer: my own records are blank, but nothing in the patient's papers mentions a knee problem. An itemised bill or operation note from the hospital would settle it, and that accuses nobody.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Patient Defender, my ledger copy only repeats the Rs 79,000 total, so it cannot explain the knee-replacement line. I stay with ask_hospital: an itemised operation note or corrected bill would settle it.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The claim was sent back for a document because the bill dated 30 July 2026 charges Rs 68,100 for knee replacement surgery, while the discharge summary records gallbladder removal surgery for the stay from 28 to 30 July 2026. Those two records do not match, so the hospital needs to clarify the surgery.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The bill charges Rs 68,100 for knee replacement surgery, but the discharge summary records gallbladder removal surgery.",
+    "evidence": [
+     {
+      "path": "bill.items.4.item",
+      "value": "Knee replacement surgery"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Gallbladder removal surgery"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Operation note"
+   }
+  ],
+  "message": "To: Billing desk, Sunrise Test Hospital\nAbout: Claim CA-035, bill A-4589\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The bill charges Rs 68,100 for knee replacement surgery, but the discharge summary records gallbladder removal surgery.\n   Document needed: Operation note\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Operation note",
+  "problem": "",
+  "used": {
+   "calls": 10,
+   "tokens_in": 13608,
+   "tokens_out": 3541,
+   "seconds": 20
+  }
+ },
+ {
+  "claim_id": "CA-036",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 5 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill A-4317 for Asha Sample, dated 7 August 2026, charges 3 days and totals Rs 41,000; the hospital ledger copy agrees. Policy ran 1 June 2023 to 31 December 2027, and maths and dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "A-4317"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-07"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Asha Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 3,
+        "rate": 3000,
+        "amount": 9000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 3,
+        "rate": 800,
+        "amount": 2400
+       },
+       {
+        "item": "Medicines",
+        "qty": 3,
+        "rate": 900,
+        "amount": 2700
+       },
+       {
+        "item": "Platelet count",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 25400,
+        "amount": 25400
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 41000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "My papers show Asha Sample admitted on 4 August with dengue, discharged on 7 August, treated with IV fluids and paracetamol, with platelet count on 4 August supporting dengue. The day counter says medicines and nursing notes cover the whole stay. Nothing in my papers disagrees with that; first look, it fits together.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Asha Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-04"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-04"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-08-07"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Dengue"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning (risk score 5 out of 100). I have no claim papers of my own, so I can't compare anything yet. I'll test your facts against the others once you share them.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers hold only the patient's details: Asha Sample, age 30, a woman, and the policy is in her name too. The name check came back clean — the same name on every document. My admission, discharge and bill notes are all empty, so I have nothing yet to compare with your figures.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Asha Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 30
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Asha Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Patient Defender",
+    "text": "Your name check fits my bill: it is made out to Asha Sample, and the policy is in her name too. I have nothing further to add.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Patient Defender",
+    "text": "Your name and age details fit my admission form, which lists Asha Sample with dengue. My discharge on 7 August and the three days of paracetamol and IV fluids match Bill Reader's three charged days. Nothing on my side is left open.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "Bill Reader and Medical Reviewer, admission on 4 August and discharge on 7 August gives three days, matching three charged days and the 7 August bill date. Everything fits; nothing needs settling.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Asha Sample's name and age fit every detail shared so far, and my notes hold nothing that clashes. Admission on 4 August, discharge on 7 August and a bill dated 7 August for three days read as one ordinary stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The claim was decided to look fine because no facts clash. Asha Sample was admitted on 4 August and discharged on 7 August, giving three days that match the three charged days and the bill dated 7 August. The patient and policy names also match.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11679,
+   "tokens_out": 2630,
+   "seconds": 15
+  }
+ },
+ {
+  "claim_id": "CA-037",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The only lab report supports a leg fracture while the recorded diagnosis and treatment are dengue with IV fluids."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 2 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill B-4487 dated 11 August 2026 is for Lavanya Demo, four days, total Rs 52,000; the hospital ledger copy matches. Procedures, supplies and monitoring is one Rs 31,700 lump line. Policy runs 1 April 2023 to 31 December 2027; maths and dates check out.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "B-4487"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-11"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Lavanya Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.total",
+      "value": 52000
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 4,
+        "rate": 3000,
+        "amount": 12000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 4,
+        "rate": 800,
+        "amount": 3200
+       },
+       {
+        "item": "Medicines",
+        "qty": 4,
+        "rate": 900,
+        "amount": 3600
+       },
+       {
+        "item": "Platelet count",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 31700,
+        "amount": 31700
+       }
+      ]
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Lavanya was admitted 7 August for dengue, discharged 11 August, on IV fluids and paracetamol; medicine and nursing notes run 7–10 August, which the day counter says cover the stay. The 7 August lab report is a leg X-ray supporting fracture, not dengue.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-07"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-07"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-08-11"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "IV fluids and monitoring"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My side is clean: the past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning, scoring 2 out of 100. I have no claim facts of my own yet, so I'll compare against yours as you speak.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Lavanya Demo, 33, a woman, and the policy is in the same name. The name check found the name matches on every document. My notes on admission, discharge and the bill are all blank, so I have nothing to compare yet and need dates, treatment and charges from the others.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Lavanya Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 33
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Lavanya Demo"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, my bill has a Platelet count line of Rs 1,500, which fits dengue, and no X-ray line; the Rs 31,700 procedures lump could cover imaging. Does your lab set include a platelet count, or only the leg X-ray?",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "My lab set has no platelet count, Bill, only a 7 August leg X-ray reported as supporting a leg fracture. That clashes with the dengue diagnosis and IV-fluids-only treatment, so I'd still ask the hospital for the missing blood work and the reason for that X-ray.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "The leg X-ray and dengue can both be true if there was a separate leg injury. Is there any fall or trauma note in your papers?",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Link Finder",
+    "text": "No fall or trauma note appears in my admission form or discharge summary; both notes are blank. A separate leg injury is a possible explanation, but it is not written in any paper I hold.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "The dengue treatment fits a four-day stay, and the Rs 1,500 platelet line fits dengue too. The leg X-ray is the only thing no paper explains; asking the hospital why it was done settles it without accusing anyone.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Medical Reviewer",
+    "text": "Before we decide, please name the two facts that cannot both be true.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Team Lead",
+    "text": "The only lab report supports a leg fracture while the recorded diagnosis and treatment are dengue with IV fluids.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "lab_reports.0.supports",
+      "value": "Leg fracture"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Dengue"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask the hospital for a document. The only lab report, dated 7 August, supports a leg fracture, while the recorded diagnosis and treatment are dengue with IV fluids.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The only lab report supports a leg fracture while the recorded diagnosis and treatment are dengue with IV fluids.",
+    "evidence": [
+     {
+      "path": "lab_reports.0.supports",
+      "value": "Leg fracture"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Dengue"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Hospital note explaining why the leg X-ray was done and whether there was a sepa"
+   }
+  ],
+  "message": "To: Billing desk, Lakeview Test Hospital\nAbout: Claim CA-037, bill B-4487\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The only lab report supports a leg fracture while the recorded diagnosis and treatment are dengue with IV fluids.\n   Document needed: Hospital note explaining why the leg X-ray was done and whether there was a sepa\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Hospital note explaining why the leg X-ray was done and whether there was a sepa",
+  "problem": "",
+  "used": {
+   "calls": 11,
+   "tokens_in": 15884,
+   "tokens_out": 5510,
+   "seconds": 30
+  }
+ },
+ {
+  "claim_id": "CA-038",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill C-4334 for Bala Demo, dated 14 August, charges 4 days of room/nursing, doctor visits and medicines, one chest X-ray, and Rs 45,700 for procedures/supplies/monitoring, total Rs 66,000. Hospital copy matches; maths and dates fit policy 1 July 2023–31 December 2027.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "C-4334"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-14"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Bala Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 4,
+        "rate": 3000,
+        "amount": 12000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 4,
+        "rate": 800,
+        "amount": 3200
+       },
+       {
+        "item": "Medicines",
+        "qty": 4,
+        "rate": 900,
+        "amount": 3600
+       },
+       {
+        "item": "Chest X-ray",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 45700,
+        "amount": 45700
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 66000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "My papers: Bala Demo admitted 10 August for pneumonia, discharged 14 August, treated with IV antibiotics and oxygen. Medicines and nursing notes run 10 to 13 August; chest X-ray on 10 August supports pneumonia. The day counter says they cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-10"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Pneumonia"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-08-14"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Pneumonia"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "IV antibiotics and oxygen"
+     },
+     {
+      "path": "medicine_record",
+      "value": [
+       {
+        "date": "2026-08-10",
+        "given": "Antibiotic injection, nebuliser"
+       },
+       {
+        "date": "2026-08-11",
+        "given": "Antibiotic injection, nebuliser"
+       },
+       {
+        "date": "2026-08-12",
+        "given": "Antibiotic injection, nebuliser"
+       },
+       {
+        "date": "2026-08-13",
+        "given": "Antibiotic injection, nebuliser"
+       }
+      ]
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims. The trained pattern model raised no warning, with a risk score of 3 out of 100.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Bala Demo, 57, a man, and the policy is in his name. The name check found the same name on every document. The admission form, discharge summary and bill notes I hold are blank, so nothing in my own papers clashes.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Bala Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 57
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Bala Demo"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Your 10 to 14 August stay matches my 4 days of room, nursing, doctor visits and medicines charged, and the chest X-ray on 10 August fits the one on the bill. Nothing in my papers clashes.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Your 4 days of room and nursing match my 10 to 14 August stay, and the single chest X-ray on 10 August fits the one on your bill. My nursing and medicine notes end on 13 August, and the day counter confirms they cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "Your notes ending 13 August while discharge is 14 August is not a clash; a discharge day can have no nursing entries. The four billed days still match the 10 to 14 August stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Link Finder's explanation settles it for me: a discharge day without nursing entries is ordinary. My papers still show one patient, one name, one policy, and nothing that conflicts with the stay or the bill.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine. The bill dated 14 August matches the 10 to 14 August stay, with 4 days charged, and the chest X-ray on 10 August fits. The nursing notes ending 13 August do not clash, since a discharge day can have no nursing entries.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11686,
+   "tokens_out": 3401,
+   "seconds": 16
+  }
+ },
+ {
+  "claim_id": "CA-039",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 2 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill D-4402, 17 August 2026, Gopal Demo: 5 days; room/nursing Rs 15,000, doctor visits Rs 4,000, medicines Rs 4,500, X-ray Rs 1,500, fracture surgery Rs 117,000; total Rs 1,42,000; ledger matches. Policy runs 1 November 2023 to 31 December 2027; maths and dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "D-4402"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-17"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Gopal Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 5
+     },
+     {
+      "path": "bill.items.0",
+      "value": {
+       "item": "Room and nursing",
+       "qty": 5,
+       "rate": 3000,
+       "amount": 15000
+      }
+     },
+     {
+      "path": "bill.items.1",
+      "value": {
+       "item": "Doctor visits",
+       "qty": 5,
+       "rate": 800,
+       "amount": 4000
+      }
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Gopal Demo admitted 12 August for pneumonia, on IV antibiotics and oxygen, discharged 17 August. He slipped 13 August, fractured his left leg, and had fixation surgery in the same stay. Day counter says medicine and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Gopal Demo"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-12"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Pneumonia"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-12"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-08-17"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Pneumonia"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My search of 19 other claims found no shared phone, bank account, bill number or vital signs, and the pattern model raised no warning, with a risk score of 2 out of 100. That is only a first impression; I have no claim details of my own to compare yet.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers name Gopal Demo, age 66, and the name matches on every document. The discharge summary adds something the others should check: he slipped in the ward bathroom on 13 August and had left leg fixation surgery in the same stay. That is an in-hospital event, so it needs to line up with the admission reason and the bill.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Gopal Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 66
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Gopal Demo"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Patient also slipped in the ward bathroom on 13 August and fractured the left leg. Fixation surgery was done during the same stay."
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Patient Defender",
+    "text": "Your discharge note matches my bill: the 13 August fall and left leg fixation sit inside the 12 to 17 August stay, and the bill carries Rs 1,17,000 for that surgery. Nothing in my papers contradicts it, so the bill still looks fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Bill, the Rs 1,17,000 surgery charge fits the 13 August fall and left leg fixation in my discharge summary. My medicine and nursing charts record only pneumonia care, so there is no contradiction, just no separate surgery record.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "Pneumonia care and a 13 August leg fixation can both be true in one stay. Your charts not mentioning surgery is a gap, not a clash; the bill and discharge note already agree on the fall and operation.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Medical Reviewer",
+    "text": "Your charts showing only pneumonia care is a gap, not a conflict: the discharge summary records the 13 August fall and fixation, and Bill Reader's Rs 1,17,000 charge matches it. I see no problem and no clash.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine because no facts clash. The bill for D-4402 matches the 12 to 17 August stay and the Rs 1,17,000 surgery charge for the 13 August leg fracture, and the dates fit the policy. No document is needed.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 12326,
+   "tokens_out": 6221,
+   "seconds": 28
+  }
+ },
+ {
+  "claim_id": "CA-040",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The admission form says admission was 14 September, while the discharge summary says admission was 14 August."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill D-4521 for Neha Demo, dated 17 August 2026, totals Rs 77,000: three days room and nursing Rs 9,000, doctor visits Rs 2,400, medicines Rs 2,700, ultrasound Rs 1,500, appendix removal Rs 61,400. My maths and date checks fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "D-4521"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Neha Demo"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-17"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "bill.items.0.amount",
+      "value": 9000
+     },
+     {
+      "path": "bill.items.1.amount",
+      "value": 2400
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Admission form says Neha Demo was admitted 14 September for appendicitis, but discharge summary says 14 August to 17 August for appendix removal. Medicines, nursing notes and ultrasound all run 14–16 August; day counter says they cover the stay.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-14"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-14"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning with a risk score of 3 out of 100. I have nothing to flag yet; I'll compare against your facts as they come in.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Neha Demo, 29, female, and the policy is in her own name. The name check found the same name on every document. My admission, discharge and bill notes are blank, so I'll need the others' details to compare.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Neha Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 29
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Neha Demo"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, my bill dated 17 August with three charged days fits a 14–17 August stay, not 14 September. The hospital's ledger copy matches the bill, so the admission date needs confirming.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Bill Reader, that fits: my discharge summary, medicine record, nursing chart and ultrasound all run 14 to 17 August, and your three days match. Only the admission form says 14 September. Please ask the hospital to confirm that date.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, the September date on the admission form cannot sit with the 14 to 17 August stay your other papers show. Is that form clearly written or altered? One word from the hospital on the admission date settles it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Link Finder",
+    "text": "The admission form's note is blank; it just shows 14 September with no remark of alteration. So I can't tell from my copy, and the hospital's confirmation of that date still settles it.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Everything in my papers fits Neha Demo, 29, and her own policy, with no name mismatch. Only the admission form's 14 September date stands apart from the August stay. Confirming that one date with the hospital settles it, and nothing here points to wrongdoing.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask for a document. The admission form says admission was 14 September, while the discharge summary says 14 August and the bill fits a 14–17 August stay. That date mismatch is what needs settling.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The admission form says admission was 14 September, while the discharge summary says admission was 14 August.",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-14"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-14"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Hospital confirmation of the admission date"
+   }
+  ],
+  "message": "To: Billing desk, Nandana Test Hospital\nAbout: Claim CA-040, bill D-4521\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The admission form says admission was 14 September, while the discharge summary says admission was 14 August.\n   Document needed: Hospital confirmation of the admission date\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Hospital confirmation of the admission date",
+  "problem": "",
+  "used": {
+   "calls": 10,
+   "tokens_in": 13566,
+   "tokens_out": 4166,
+   "seconds": 23
+  }
+ },
+ {
+  "claim_id": "CA-041",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 4 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "My bill B-4351 for Chitra Sample, dated 20 August 2026, charges two days totaling Rs 71,000; gallbladder surgery is Rs 60,100 and ultrasound Rs 1,500. The hospital ledger copy matches, and the 1 August 2023 to 31 December 2027 policy dates and maths fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "B-4351"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-20"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Chitra Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 2
+     },
+     {
+      "path": "bill.total",
+      "value": 71000
+     },
+     {
+      "path": "bill.items.3.item",
+      "value": "Abdominal ultrasound"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Chitra was admitted on 18 August for gallstones, had gallbladder removal, and was discharged on 20 August. The ultrasound supports gallstones, and my day counter says medicines and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Chitra Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-18"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Gallstones"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-18"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-08-20"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Gallstones"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My side is clean for now: the past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning, with a risk score of 4 out of 100. I have no figures of my own to compare yet, so send me your names, dates and amounts.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Chitra Sample, a 48-year-old woman, and the name check says the name matches on every document. My written notes are blank, so I have nothing yet to compare with your records. I would like to hear the treatment and dates from the rest of you.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Chitra Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 48
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Chitra Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Patient Defender",
+    "text": "Patient Defender, your details fit my bill for Chitra Sample; the two charged days match the 18 to 20 August stay, so I have no mismatch.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Patient Defender",
+    "text": "Chitra was admitted 18 August for gallstones, had gallbladder removal surgery and went home on 20 August. My medicine record, nursing chart and ultrasound all back that up; the bill's two charged days match the stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "Your 18 to 20 August stay fits the bill's two charged days fine — both can be true. My past-claim search and pattern model stay clean, so I see nothing left to settle.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Bill Reader and Medical Reviewer, the dates and amounts fit Chitra's name and policy details, and my name check matches every document. My notes are blank, so I see no clash and nothing to ask the hospital.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine. The bill dated 20 August 2026 charges two days and Rs 71,000, matching Chitra Sample's 18 to 20 August stay for gallbladder removal. The policy dates and sums fit, and the past-claim search found no shared identifiers.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11524,
+   "tokens_out": 4152,
+   "seconds": 21
+  }
+ },
+ {
+  "claim_id": "CA-042",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The discharge note says the patient left two hours after registration and did not return, but the medicine record shows IV treatment on 22 August."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 2 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill B-4572 for Qasim Sample, dated 25 August 2026, charges 4 days: room 12,000, doctor visits 3,200, medicines 3,600, blood culture 1,500, procedures/supplies/monitoring 27,700; total 48,000. The hospital ledger copy matches; policy runs 1 September 2023 to 31 December 2027. Maths and dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "B-4572"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Qasim Sample"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-25"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 4,
+        "rate": 3000,
+        "amount": 12000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 4,
+        "rate": 800,
+        "amount": 3200
+       },
+       {
+        "item": "Medicines",
+        "qty": 4,
+        "rate": 900,
+        "amount": 3600
+       },
+       {
+        "item": "Blood culture",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 27700,
+        "amount": 27700
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 48000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Qasim Sample was admitted on 21 August for typhoid; blood culture supports it, with IV ceftriaxone and fluids recorded through 24 August. The discharge summary gives 25 August but also says he left two hours after registration and did not return.",
+    "opinion": "investigate",
+    "before": "",
+    "evidence": [
+     {
+      "path": "discharge_summary.note",
+      "value": "Patient left the hospital two hours after registration and did not return."
+     },
+     {
+      "path": "medicine_record.1.date",
+      "value": "2026-08-22"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My side is empty of documents. The past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning (risk 2 of 100). I have nothing to compare yet, so over to Bill Reader and Medical Reviewer.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show Qasim Sample, age 44, insured under the same name; the name check found no mismatch. The discharge summary says he left two hours after registration and did not return; my admission and bill notes are blank.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Qasim Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 44
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Qasim Sample"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Patient left the hospital two hours after registration and did not return."
+     },
+     {
+      "path": "admission_form.note",
+      "value": ""
+     },
+     {
+      "path": "bill.note",
+      "value": ""
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, my bill charges four days of room, doctor visits and medicines, plus a blood culture; that clashes with the discharge note of leaving two hours after registration. The hospital should confirm which stay is correct.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "My medicine and nursing records run 21 to 24 August, so they contradict the discharge note's two-hour departure. I agree: only the hospital can confirm which stay is correct.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My search still ties this claim to no other, and the pattern model gives risk 2 of 100. Unless the note's \"registration\" meant a separate, later visit, which is only a guess, the note and the 22 August medicine entry cannot both be true. The hospital should say which visit that note describes.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Link Finder",
+    "text": "Nothing in my papers can turn the 'later visit' idea into a fact; my admission and bill notes are blank. I back asking the hospital which visit the discharge note describes.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask the hospital for clarification because the discharge note says the patient left two hours after registration and did not return, while the medicine record shows IV treatment on 22 August. The bill charges four days, so the actual stay dates need confirming.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The discharge note says the patient left two hours after registration and did not return, but the medicine record shows IV treatment on 22 August.",
+    "evidence": [
+     {
+      "path": "discharge_summary.note",
+      "value": "Patient left the hospital two hours after registration and did not return."
+     },
+     {
+      "path": "medicine_record.1.date",
+      "value": "2026-08-22"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Hospital confirmation of the actual admission and discharge dates"
+   }
+  ],
+  "message": "To: Billing desk, Lakeview Test Hospital\nAbout: Claim CA-042, bill B-4572\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The discharge note says the patient left two hours after registration and did not return, but the medicine record shows IV treatment on 22 August.\n   Document needed: Hospital confirmation of the actual admission and discharge dates\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Hospital confirmation of the actual admission and discharge dates",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11920,
+   "tokens_out": 5478,
+   "seconds": 25
+  }
+ },
+ {
+  "claim_id": "CA-043",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 2 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill A-4453 for Jaya Demo, dated 29 August 2026, charges 4 days, abdominal ultrasound, appendix removal, and Rs 88,000 total; the hospital ledger matches. Maths and policy dates check out.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "A-4453"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-08-29"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Jaya Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.total",
+      "value": 88000
+     },
+     {
+      "path": "hospital_ledger_copy.total",
+      "value": 88000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "This is Jaya Demo, admitted 25 August for appendicitis and discharged 29 August after appendix removal. Planned keyhole surgery became open surgery, adding one day; medicines and nursing notes cover the stay, and the 25 August ultrasound supports appendicitis.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Jaya Demo"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-25"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Appendicitis"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-25"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-08-29"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Appendicitis"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims. The trained pattern model gave no warning, risk score 2 out of 100, so my first impression is this looks fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers: Jaya Demo, 51, female; insured name matches, and the name check agrees on every document. The discharge note says planned keyhole surgery became open surgery in theatre, adding one day to the stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Jaya Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 51
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Jaya Demo"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Planned for keyhole surgery. Changed to open surgery in theatre, so the stay was one day longer than first planned."
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Patient Defender's note fits my bill: four days charged, 25 to 29 August, and one appendix removal line at Rs 67,700 with no separate keyhole charge. Nothing in my papers clashes.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Your four charged days fit exactly: medicine and nursing entries run 25 to 28 August, and the 25 August ultrasound and the appendix removal match the appendicitis diagnosis. Nothing in my papers conflicts with yours.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "Your dates and names line up with my search and model: still no warning, score 2, and no shared identifiers in 19 past claims. I see no clash, so my opinion stays looks fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Medical Reviewer, your 25 to 29 August stay matches my discharge note exactly; the extra day is explained by the switch from keyhole to open surgery. Link Finder, no warning and no shared identifiers leaves me comfortable: looks fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine. The bill for A-4453 dated 29 August matches the hospital ledger at Rs 88,000, and the 25 to 29 August stay matches the records. The extra day is explained by the switch from keyhole to open surgery, and no shared identifiers or warning appeared in past claims.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11837,
+   "tokens_out": 2882,
+   "seconds": 15
+  }
+ },
+ {
+  "claim_id": "CA-044",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The patient is recorded as a 26-year-old woman, but the discharge summary describes a 71-year-old man."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Tara Demo's bill C-4623, dated 2 September 2026, covers three days: room Rs 9,000, doctor visits Rs 2,400, medicines Rs 2,700, platelet count Rs 1,500, and procedures/supplies Rs 28,400, totalling Rs 44,000. The hospital ledger matches and dates fit the policy.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.patient_name",
+      "value": "Tara Demo"
+     },
+     {
+      "path": "bill.bill_no",
+      "value": "C-4623"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-02"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "bill.items.0.item",
+      "value": "Room and nursing"
+     },
+     {
+      "path": "bill.items.0.amount",
+      "value": 9000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "My papers: Tara Demo, dengue, 30 August to 2 September, IV fluids and monitoring. Medicines and nursing notes cover 30 August to 1 September; day counter says full stay; 30 August platelet count supports dengue. Discharge calls patient a 71-year-old man; admission gives name.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Tara Demo"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-08-30"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-08-30"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-09-02"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Dengue"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims. The pattern model raised no warning; its risk score was 3 out of 100.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "The name is Tara Demo, a 26-year-old woman, and the name check matches everywhere. But the discharge summary calls the patient a 71-year-old man, which cannot both be true of the same person.",
+    "opinion": "investigate",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.age",
+      "value": 26
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "This 71-year-old man recovered well and was discharged in the care of his wife."
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Patient Defender",
+    "text": "My bill and ledger only show Tara Demo's name; they hold no age or sex, so they neither confirm nor settle the 71-year-old man mismatch. The hospital should clarify the discharge summary.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "I confirm my discharge summary does read '71-year-old man', while Patient Defender's records show a 26-year-old woman. The rest fits: dengue, 30 August to 2 September, fluids and monitoring, low platelets on day one. Nothing in my papers explains the age mismatch, so the hospital should clarify the discharge summary.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "My search of 19 other claims and the pattern model give no support to a second claim here. On the age mismatch: does your admission form record Tara Demo's age or sex, or only the name? That tells us whether the error sits in the discharge summary alone.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Link Finder",
+    "text": "My admission form holds only Tara Demo's name, admission date and complaint of dengue; no age or sex. So the 71-year-old man wording sits in the discharge summary alone, while its dates and dengue diagnosis match my papers.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers give Tara Demo as a 26-year-old woman, so the discharge summary's 71-year-old man stands alone and unmatched by any record. Since nothing written explains it, I agree the hospital should clarify that summary, and I accuse no one.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask for a document because the patient is recorded as a 26-year-old woman, while the discharge summary describes a 71-year-old man. The dates and dengue diagnosis match, so the age and sex mismatch in the discharge summary is what needs settling.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The patient is recorded as a 26-year-old woman, but the discharge summary describes a 71-year-old man.",
+    "evidence": [
+     {
+      "path": "patient.age",
+      "value": 26
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "This 71-year-old man recovered well and was discharged in the care of his wife."
+     }
+    ],
+    "found_by": "ai",
+    "needs": "A corrected discharge summary from the hospital"
+   }
+  ],
+  "message": "To: Billing desk, Green Leaf Test Hospital\nAbout: Claim CA-044, bill C-4623\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The patient is recorded as a 26-year-old woman, but the discharge summary describes a 71-year-old man.\n   Document needed: A corrected discharge summary from the hospital\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "A corrected discharge summary from the hospital",
+  "problem": "",
+  "used": {
+   "calls": 10,
+   "tokens_in": 13929,
+   "tokens_out": 6407,
+   "seconds": 27
+  }
+ },
+ {
+  "claim_id": "CA-045",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill A-4385, Elena Sample, 3 September 2026: 2 days charged, Rs 20,000 total — room/nursing Rs 6,000, doctor Rs 1,600, medicines Rs 1,800, stool test Rs 1,500, procedures/supplies/monitoring Rs 9,100. Hospital ledger matches; maths and policy dates fit (October 2023–December 2027, Rs 500,000 cover).",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "A-4385"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-03"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Elena Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 2
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 2,
+        "rate": 3000,
+        "amount": 6000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 2,
+        "rate": 800,
+        "amount": 1600
+       },
+       {
+        "item": "Medicines",
+        "qty": 2,
+        "rate": 900,
+        "amount": 1800
+       },
+       {
+        "item": "Stool test",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 9100,
+        "amount": 9100
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 20000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Elena Sample was admitted 1 September and discharged 3 September for gastroenteritis, treated with IV fluids and anti-nausea injections. Her stool test supports gastroenteritis; my day counter confirms medicines and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Elena Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-01"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-09-03"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Gastroenteritis"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "IV fluids"
+     },
+     {
+      "path": "medicine_record.0.given",
+      "value": "IV fluids, anti-nausea injection"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My side is empty: the past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning (risk 3 out of 100). Nothing to compare yet, so I'll wait for your facts.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Elena Sample, a 24-year-old woman, and the policy is in her name too. The name check says her name matches on every document, so I see no conflict there.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Elena Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 24
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Elena Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Your 1–3 September gastroenteritis stay and stool test fit my two charged days and the Rs 1,500 stool test line. My view stays looks_fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Thanks. Your two charged days and the Rs 1,500 stool test line fit my 1–3 September stay, gastroenteritis diagnosis, IV fluids and the positive stool test. Nothing in my papers contradicts the bill.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Bill Reader",
+    "text": "Bill Reader, your two charged days fit the 1 to 3 September stay Medical Reviewer described, and no other record in the room contradicts either. I see no link or clash to pursue.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers hold only Elena's identity and policy name — no clinical or billing notes of my own, so nothing there contradicts the stay or the bill. The name check and the 1 to 3 September stay fit the bill, so I'm comfortable with looks_fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine. The bill for Elena Sample dated 3 September 2026 charges two days and Rs 20,000, and it matches the 1 to 3 September stay for gastroenteritis. The name and policy details match, and no records clash.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "looks_fine",
+   "Medical Reviewer": "looks_fine",
+   "Link Finder": "looks_fine",
+   "Patient Defender": "looks_fine"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 11461,
+   "tokens_out": 3774,
+   "seconds": 20
+  }
+ },
+ {
+  "claim_id": "CA-046",
+  "verdict": {
+   "action": "looks_fine",
+   "reason": "The team found no two facts that clash."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill B-4419, dated 10 September 2026, for Hema Sample covers 4 days, total claim Rs 58,000. Lines include room/nursing, doctor visits, medicines, blood culture and procedures/supplies Rs 37,700. Ledger copy says Rs 40,000; note records Rs 18,000 patient advance. Maths and dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "B-4419"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-10"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Hema Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.items.0.amount",
+      "value": 12000
+     },
+     {
+      "path": "bill.items.1.amount",
+      "value": 3200
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Hema Sample was admitted on 6 September with typhoid, treated with IV ceftriaxone and fluids from 6 to 9 September, and discharged on 10 September. Blood culture on 6 September supports typhoid; nursing chart covering 6 to 9 September shows normal temperature and pulse. The day counter confirms medicines and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Hema Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-06"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Typhoid"
+     },
+     {
+      "path": "discharge_summary.admitted_on",
+      "value": "2026-09-06"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-09-10"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Typhoid"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My search of 19 past claims found no shared phone, bank account, bill number or vital signs, and the pattern model raised no warning, scoring 3 out of 100. I have no papers of my own yet, so this is only a first impression.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Patient is Hema Sample, 43, female. The name check matches on every document, including the policy. My bill note reconciles: Rs 40,000 ledger plus Rs 18,000 patient advance equals the Rs 58,000 total.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Hema Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 43
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Hema Sample"
+     },
+     {
+      "path": "bill.note",
+      "value": "Hospital ledger shows Rs 40,000 because Rs 18,000 was paid by the patient as advance at admission. Total cost of stay is Rs 58,000."
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Your account covers the room, visits, medicines and blood culture lines. But the bill has one line of Rs 37,700 for procedures, supplies and monitoring, and your record names only IV ceftriaxone, fluids and blood culture. Do your papers list any procedure or monitoring that would explain it?",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "My papers list no procedure or monitoring beyond IV ceftriaxone, fluids and the blood culture, plus routine temperature and pulse checks. So nothing in my records explains the Rs 37,700 line; an itemised breakdown of it from the hospital would settle this.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Bill Reader",
+    "text": "A short medical summary naming only drugs and blood culture doesn't contradict a Rs 37,700 supplies line; both can be true. Only an itemised breakdown from the hospital settles it, so no true clash here.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "I agree with Bill Reader and Medical Reviewer: a short summary not naming procedures is normal, and itemising the Rs 37,700 line accuses nobody. It is the one thing that would settle the claim, so I back asking the hospital.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Medical Reviewer",
+    "text": "Before we decide, please name the two facts that cannot both be true.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Team Lead",
+    "text": "I cannot name two recorded facts that clash.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided the claim looks fine because no two recorded facts clash. The stay from 6 September to 10 September and the amounts fit, and the Rs 58,000 total is explained by Rs 40,000 ledger plus Rs 18,000 patient advance.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [],
+  "message": "",
+  "needs": "",
+  "problem": "",
+  "used": {
+   "calls": 12,
+   "tokens_in": 17946,
+   "tokens_out": 22042,
+   "seconds": 125
+  }
+ },
+ {
+  "claim_id": "CA-047",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "Admission form says Priya Demo was admitted on 9 September, but the discharge summary note says she was seen as an outpatient and not admitted."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "My bill C-4555 for Priya Demo, dated 12 September 2026, charges 3 days: room and nursing Rs 9,000, doctor visits Rs 2,400, medicines Rs 2,700, a stool test Rs 1,500, and one lumped line of Rs 15,400 for procedures, supplies and monitoring, total Rs 31,000. The hospital's ledger copy matches that total, the policy runs 1 August 2023 to 31 December 2027, and my maths and date checks both pass.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "C-4555"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-12"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Priya Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 3,
+        "rate": 3000,
+        "amount": 9000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 3,
+        "rate": 800,
+        "amount": 2400
+       },
+       {
+        "item": "Medicines",
+        "qty": 3,
+        "rate": 900,
+        "amount": 2700
+       },
+       {
+        "item": "Stool test",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Procedures, supplies and monitoring",
+        "qty": 1,
+        "rate": 15400,
+        "amount": 15400
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 31000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Priya Demo was admitted 9 September for gastroenteritis, on IV fluids. Discharge summary gives 9–12 September but also says outpatient, not admitted; medicine and nursing notes run 9–11. Day counter says records cover the stay.",
+    "opinion": "investigate",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-09"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My search of 19 past claims found no shared phone, bank account, bill number or vital signs, and the pattern model raised no warning, scoring 3 out of 100. First impression only.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "Priya Demo, 37, female; the name matches on every paper I hold, including the policy. My discharge summary says she was seen as an outpatient, given fluids and sent home the same evening — not admitted. Bill Reader, does your bill charge for an admission?",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Priya Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 37
+     },
+     {
+      "path": "patient.gender",
+      "value": "F"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Priya Demo"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Patient Defender",
+    "text": "Yes, Defender — my bill charges 3 days of room and nursing at Rs 9,000 and 3 doctor visits. That clashes with the discharge note saying she was not admitted; the hospital should explain the three-day charge.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Patient Defender, my medicine record shows IV fluids and anti-nausea injections on 9, 10 and 11 September, and nursing observations on all three days. That cannot sit with a note saying she was sent home the same evening. My own papers support a real three-day stay, so the hospital should correct or explain that discharge note.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     },
+     {
+      "path": "medicine_record.2.date",
+      "value": "2026-09-11"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, both facts could sit together only if she went home on 9 September and was admitted later; no paper shows that. A dated admission register would settle it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Medical Reviewer",
+    "text": "I agree the discharge note is the odd one out — my papers only hold that note and the name match, nothing that shows an outpatient visit on 9 September. I can't explain the 11 September medicines either, so let's ask the hospital for the admission register or a corrected note.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask the hospital for a document before deciding on bill C-4555. The admission form says Priya Demo was admitted on 9 September and the bill charges 3 days, but the discharge summary says she was seen as an outpatient and sent home that evening, while medicine records run through 11 September.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "Admission form says Priya Demo was admitted on 9 September, but the discharge summary note says she was seen as an outpatient and not admitted.",
+    "evidence": [
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-09"
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Dated admission register for Priya Demo's 9–12 September stay"
+   },
+   {
+    "code": "AI_QUESTION",
+    "summary": "The bill charges 3 inpatient days of room and nursing, but the discharge note says she was seen as an outpatient and not admitted.",
+    "evidence": [
+     {
+      "path": "bill.days_charged",
+      "value": 3
+     },
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     }
+    ],
+    "found_by": "ai",
+    "needs": ""
+   },
+   {
+    "code": "AI_QUESTION",
+    "summary": "Discharge note says she was seen as an outpatient and sent home the same evening, but the medicine record shows IV fluids and anti-nausea injection given on 11 September, two days later.",
+    "evidence": [
+     {
+      "path": "discharge_summary.note",
+      "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+     },
+     {
+      "path": "medicine_record.2.date",
+      "value": "2026-09-11"
+     }
+    ],
+    "found_by": "ai",
+    "needs": ""
+   }
+  ],
+  "message": "To: Billing desk, Green Leaf Test Hospital\nAbout: Claim CA-047, bill C-4555\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. Admission form says Priya Demo was admitted on 9 September, but the discharge summary note says she was seen as an outpatient and not admitted.\n   Document needed: Dated admission register for Priya Demo's 9–12 September stay\n2. The bill charges 3 inpatient days of room and nursing, but the discharge note says she was seen as an outpatient and not admitted.\n3. Discharge note says she was seen as an outpatient and sent home the same evening, but the medicine record shows IV fluids and anti-nausea injection given on 11 September, two days later.\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Dated admission register for Priya Demo's 9–12 September stay",
+  "problem": "",
+  "used": {
+   "calls": 9,
+   "tokens_in": 12441,
+   "tokens_out": 4951,
+   "seconds": 25
+  }
+ },
+ {
+  "claim_id": "CA-048",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The bill's single Rs 25,700 line is charged for procedures, supplies and monitoring, but my medicine record for every day of the stay shows only paracetamol and IV fluids."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 3 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Claim C-4436 for Ishaan Demo, 18 September 2026, covers 4 days and totals Rs 46,000, matching the hospital ledger. Room/nursing Rs 12,000; doctor visits Rs 3,200; medicines Rs 3,600; platelet count Rs 1,500; procedures Rs 25,700. Maths and policy dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "C-4436"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-18"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Ishaan Demo"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 4
+     },
+     {
+      "path": "bill.items.0.item",
+      "value": "Room and nursing"
+     },
+     {
+      "path": "bill.items.0.amount",
+      "value": 12000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Ishaan Demo was admitted 14 September with fever and discharged 18 September as dengue, treated with IV fluids and paracetamol through 17 September. Platelet count on 14 September supports dengue; day counter says medicines and nursing notes cover the whole stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Ishaan Demo"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-14"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Fever, cause not yet known"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-09-18"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "IV fluids and monitoring"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My past-claim search found no shared phone, bank account, bill number or vital signs across 19 claims. The pattern model gave no warning, with a risk score of 3 out of 100.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "I hold Ishaan Demo's own details: name, age 28, male, and the policy is in his name too. My name check shows the name matches on every document. My written notes — admission, discharge and bill — are all blank on my side, so nothing yet to weigh.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Ishaan Demo"
+     },
+     {
+      "path": "patient.age",
+      "value": 28
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Ishaan Demo"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Your 14 to 18 September stay matches my four charged days exactly, and my single platelet count on the bill lines up with the one test on admission day. The Rs 25,700 line is broad but covers the fluids and monitoring you describe.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "My medicine record shows only paracetamol and IV fluids, all four days, and no procedure or monitoring entry anywhere in my papers. So I can't back the Rs 25,700 procedures line; could you share what the hospital itemised under it?",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, my bill has only one broad line: Procedures, supplies and monitoring, Rs 25,700, with no breakdown. Since your records show no procedure or monitoring entry, the hospital should itemise that line.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "I see no clash yet: the broad Rs 25,700 line could cover supplies and routine monitoring, while the medical papers simply do not record it. The hospital's itemised breakdown would settle it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "The discharge summary does record IV fluids and monitoring through the stay, so routine supplies and monitoring on that line is an ordinary explanation, not a warning. But the amount itself is not itemised, so the hospital's breakdown would settle it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Medical Reviewer",
+    "text": "Before we decide, please name the two facts that cannot both be true.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Team Lead",
+    "text": "The bill's single Rs 25,700 line is charged for procedures, supplies and monitoring, but my medicine record for every day of the stay shows only paracetamol and IV fluids.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.items.4.item",
+      "value": "Procedures, supplies and monitoring"
+     },
+     {
+      "path": "medicine_record.0.given",
+      "value": "Paracetamol, IV fluids"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask for a document before deciding on claim C-4436 for the 14 to 18 September stay. The bill has one Rs 25,700 line for procedures, supplies and monitoring, while the medicine record for every day shows only paracetamol and IV fluids.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The bill's single Rs 25,700 line is charged for procedures, supplies and monitoring, but my medicine record for every day of the stay shows only paracetamol and IV fluids.",
+    "evidence": [
+     {
+      "path": "bill.items.4.item",
+      "value": "Procedures, supplies and monitoring"
+     },
+     {
+      "path": "medicine_record.0.given",
+      "value": "Paracetamol, IV fluids"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "The hospital's itemised breakdown of the Rs 25,700 line."
+   }
+  ],
+  "message": "To: Billing desk, Green Leaf Test Hospital\nAbout: Claim CA-048, bill C-4436\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The bill's single Rs 25,700 line is charged for procedures, supplies and monitoring, but my medicine record for every day of the stay shows only paracetamol and IV fluids.\n   Document needed: The hospital's itemised breakdown of the Rs 25,700 line.\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "The hospital's itemised breakdown of the Rs 25,700 line.",
+  "problem": "",
+  "used": {
+   "calls": 12,
+   "tokens_in": 17687,
+   "tokens_out": 13554,
+   "seconds": 79
+  }
+ },
+ {
+  "claim_id": "CA-049",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The 19 September platelet test is recorded as supporting dengue, while the discharge diagnosis and treatment cover only a kidney stone."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 4 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill C-4504 for Manoj Sample, dated 21 September 2026, totals Rs 87,000: two days room/nursing, doctor visits, medicines, CT scan, and stone removal Rs 76,100; ledger matches. Policy runs 1 May 2023 to 31 December 2027; maths and dates pass.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "C-4504"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-21"
+     },
+     {
+      "path": "bill.patient_name",
+      "value": "Manoj Sample"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 2
+     },
+     {
+      "path": "bill.items",
+      "value": [
+       {
+        "item": "Room and nursing",
+        "qty": 2,
+        "rate": 3000,
+        "amount": 6000
+       },
+       {
+        "item": "Doctor visits",
+        "qty": 2,
+        "rate": 800,
+        "amount": 1600
+       },
+       {
+        "item": "Medicines",
+        "qty": 2,
+        "rate": 900,
+        "amount": 1800
+       },
+       {
+        "item": "CT scan",
+        "qty": 1,
+        "rate": 1500,
+        "amount": 1500
+       },
+       {
+        "item": "Stone removal procedure",
+        "qty": 1,
+        "rate": 76100,
+        "amount": 76100
+       }
+      ]
+     },
+     {
+      "path": "bill.total",
+      "value": 87000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "My papers show Manoj Sample admitted 19 September for kidney stone, discharged 21 September after stone removal, with painkiller and IV fluids. A 19 September platelet test says it supports dengue, which doesn't fit that diagnosis.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Manoj Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-19"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Kidney stone"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-09-21"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Kidney stone"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Stone removal procedure"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My search of 19 past claims found no shared phone, bank account, bill number or vital signs, and the pattern model gave no warning, score 4 out of 100. I have no papers yet, so my first impression is that this looks fine.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers show the patient is Manoj Sample, 46, male, and the policy is in the same name. The name check came back clean, with no warning. My written notes are blank, so I have nothing to compare yet; I'll need your dates and charges.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Manoj Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 46
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Manoj Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, my bill charges two days, 19 to 21 September, and a stone removal at Rs 76,100, matching your discharge summary. I have no lab paper, so the dengue platelet note remains unexplained and needs hospital clarification.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Your two days from 19 to 21 September and the stone removal match my admission and discharge papers exactly. The dengue platelet note still has no explanation in any paper, so I'd keep it as a question for the hospital.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Medical Reviewer",
+    "text": "A platelet result suggesting dengue and a kidney stone could both be true; that is not a clash. Does the lab report name a dengue test, or only low platelets?",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Link Finder",
+    "text": "To answer your question: my paper shows only a platelet count on 19 September, marked as supporting dengue. No dengue test is named anywhere, and the kidney stone diagnosis doesn't explain it, so it stays a question for the hospital.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Medical Reviewer",
+    "text": "My written notes are still blank, so I can't confirm or deny the dengue platelet note. Nothing in my papers contradicts the kidney stone diagnosis. I agree the hospital should clarify that one platelet result; it accuses nobody.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Medical Reviewer",
+    "text": "Before we decide, please name the two facts that cannot both be true.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "talk",
+    "asks": true
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Team Lead",
+    "text": "The 19 September platelet test is recorded as supporting dengue, while the discharge diagnosis and treatment cover only a kidney stone.",
+    "opinion": "ask_hospital",
+    "before": "",
+    "evidence": [
+     {
+      "path": "lab_reports.0.supports",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Kidney stone"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask for a document. The bill and dates match the kidney stone admission and stone removal from 19 to 21 September, but a 19 September platelet test is recorded as supporting dengue while the discharge diagnosis and treatment cover only a kidney stone. That one result is unexplained.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The 19 September platelet test is recorded as supporting dengue, while the discharge diagnosis and treatment cover only a kidney stone.",
+    "evidence": [
+     {
+      "path": "lab_reports.0.supports",
+      "value": "Dengue"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Kidney stone"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "The full 19 September laboratory report for the platelet test, including any den"
+   }
+  ],
+  "message": "To: Billing desk, Green Leaf Test Hospital\nAbout: Claim CA-049, bill C-4504\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The 19 September platelet test is recorded as supporting dengue, while the discharge diagnosis and treatment cover only a kidney stone.\n   Document needed: The full 19 September laboratory report for the platelet test, including any den\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "The full 19 September laboratory report for the platelet test, including any den",
+  "problem": "",
+  "used": {
+   "calls": 11,
+   "tokens_in": 15061,
+   "tokens_out": 5960,
+   "seconds": 31
+  }
+ },
+ {
+  "claim_id": "CA-050",
+  "verdict": {
+   "action": "ask_for_document",
+   "reason": "The bill charges for cataract surgery in both eyes, while the discharge summary records stone removal for a kidney stone."
+  },
+  "tools": [
+   {
+    "agent": "Bill Reader",
+    "tool": "Bill maths",
+    "result": "Every line and the total add up.",
+    "warning": false
+   },
+   {
+    "agent": "Medical Reviewer",
+    "tool": "Day counter",
+    "result": "Medicines and nursing notes cover the whole stay.",
+    "warning": false
+   },
+   {
+    "agent": "Patient Defender",
+    "tool": "Name check",
+    "result": "The name is the same on every document.",
+    "warning": false
+   },
+   {
+    "agent": "Bill Reader",
+    "tool": "Date check",
+    "result": "Bill date, days charged and policy dates fit the stay.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Past-claim search",
+    "result": "No shared phone, bank account, bill number or vital signs in 19 other claims.",
+    "warning": false
+   },
+   {
+    "agent": "Link Finder",
+    "tool": "Trained pattern model",
+    "result": "No warning. Risk score only 4 out of 100.",
+    "warning": false
+   }
+  ],
+  "talk": [
+   {
+    "speaker": "Bill Reader",
+    "to": "Everyone",
+    "text": "Bill D-4606, dated 26 September 2026, charges 2 days and totals Rs 98,000: cataract surgery both eyes Rs 87,100, CT scan Rs 1,500, room Rs 6,000, doctor Rs 1,600, medicines Rs 1,800. The hospital ledger matches, maths fits and policy dates fit.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "bill.bill_no",
+      "value": "D-4606"
+     },
+     {
+      "path": "bill.bill_date",
+      "value": "2026-09-26"
+     },
+     {
+      "path": "bill.days_charged",
+      "value": 2
+     },
+     {
+      "path": "bill.total",
+      "value": 98000
+     },
+     {
+      "path": "bill.items.0.item",
+      "value": "Room and nursing"
+     },
+     {
+      "path": "bill.items.0.amount",
+      "value": 6000
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Everyone",
+    "text": "Sanjay Sample was admitted 24 September for a kidney stone and discharged 26 September after stone removal. Painkiller and IV fluids were recorded 24–25 September, with nursing notes both days and a CT scan on 24 September supporting the stone. The day counter confirms records cover the stay.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "admission_form.patient_name",
+      "value": "Sanjay Sample"
+     },
+     {
+      "path": "admission_form.admitted_on",
+      "value": "2026-09-24"
+     },
+     {
+      "path": "admission_form.complaint",
+      "value": "Kidney stone"
+     },
+     {
+      "path": "discharge_summary.discharged_on",
+      "value": "2026-09-26"
+     },
+     {
+      "path": "discharge_summary.diagnosis",
+      "value": "Kidney stone"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Stone removal procedure"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "My side is empty: I hold no claim papers, only two checks. The past-claim search found no shared phone, bank account, bill number or vital signs across 19 other claims, and the pattern model raised no warning, scoring 4 out of 100. Send me names, dates and identifiers to check against.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "My papers only hold the patient's own details: Sanjay Sample, 49, male, and the policy is in his name too. The name check says the name is the same on every document. My notes are blank, so I have nothing yet to compare with the bill or the medical papers.",
+    "opinion": "looks_fine",
+    "before": "",
+    "evidence": [
+     {
+      "path": "patient.name",
+      "value": "Sanjay Sample"
+     },
+     {
+      "path": "patient.age",
+      "value": 49
+     },
+     {
+      "path": "patient.gender",
+      "value": "M"
+     },
+     {
+      "path": "policy.insured_name",
+      "value": "Sanjay Sample"
+     }
+    ],
+    "kind": "opening",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Medical Reviewer",
+    "text": "Medical Reviewer, your discharge summary records a kidney stone and stone removal, but my bill charges Rs 87,100 for cataract surgery in both eyes. Those cannot both describe this admission.",
+    "opinion": "investigate",
+    "before": "looks_fine",
+    "evidence": [
+     {
+      "path": "bill.items.4.item",
+      "value": "Cataract surgery, both eyes"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Stone removal procedure"
+     }
+    ],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Bill Reader, it clashes. My admission form, discharge summary and CT scan all say kidney stone with stone removal, 24 to 26 September. Cataract surgery in both eyes cannot be this admission, so I back investigate.",
+    "opinion": "investigate",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Link Finder",
+    "to": "Everyone",
+    "text": "Bill Reader, Medical Reviewer: your clash is real on the papers, and my checks add no warning or match. A hospital operation note or corrected itemised bill for the Rs 87,100 line would settle it.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Patient Defender",
+    "to": "Everyone",
+    "text": "The mismatch is real: no note I hold explains a cataract charge. Nothing here accuses the patient. Let us ask the hospital for the itemised bill or the operation note behind the Rs 87,100 line.",
+    "opinion": "ask_hospital",
+    "before": "looks_fine",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Bill Reader",
+    "to": "Link Finder",
+    "text": "For your check: bill D-4606, dated 26 September 2026, patient Sanjay Sample, total Rs 98,000. The only line that does not fit the stone admission is the Rs 87,100 cataract charge, so I back asking the hospital for the operation note behind it.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Medical Reviewer",
+    "to": "Bill Reader",
+    "text": "Agreed, Bill. My CT scan on 24 September, admission form, discharge summary and both days of medicines and nursing notes all fit a stone removal, with nothing about eyes. The Rs 87,100 line needs the operation note behind it before we decide.",
+    "opinion": "ask_hospital",
+    "before": "investigate",
+    "evidence": [],
+    "kind": "talk",
+    "asks": false
+   },
+   {
+    "speaker": "Team Lead",
+    "to": "Claims officer",
+    "text": "The team decided to ask the hospital for a document before deciding this claim. The bill charges Rs 87,100 for cataract surgery in both eyes, but the discharge summary records stone removal for a kidney stone from 24 to 26 September.",
+    "opinion": "",
+    "before": "",
+    "evidence": [],
+    "kind": "close",
+    "asks": false
+   }
+  ],
+  "votes": {
+   "Bill Reader": "ask_hospital",
+   "Medical Reviewer": "ask_hospital",
+   "Link Finder": "ask_hospital",
+   "Patient Defender": "ask_hospital"
+  },
+  "findings": [
+   {
+    "code": "AI_QUESTION",
+    "summary": "The bill charges for cataract surgery in both eyes, while the discharge summary records stone removal for a kidney stone.",
+    "evidence": [
+     {
+      "path": "bill.items.4.item",
+      "value": "Cataract surgery, both eyes"
+     },
+     {
+      "path": "discharge_summary.treatment",
+      "value": "Stone removal procedure"
+     }
+    ],
+    "found_by": "ai",
+    "needs": "Operation note for the Rs 87,100 cataract surgery line"
+   }
+  ],
+  "message": "To: Billing desk, Nandana Test Hospital\nAbout: Claim CA-050, bill D-4606\n\nHello,\n\nWhile reviewing this claim, we noticed the following:\n\n1. The bill charges for cataract surgery in both eyes, while the discharge summary records stone removal for a kidney stone.\n   Document needed: Operation note for the Rs 87,100 cataract surgery line\n\nPlease check this and send a corrected document, or a short written explanation.\n\nThank you,\nClaims team",
+  "needs": "Operation note for the Rs 87,100 cataract surgery line",
+  "problem": "",
+  "used": {
+   "calls": 11,
+   "tokens_in": 15915,
+   "tokens_out": 4731,
+   "seconds": 27
+  }
+ }
+]

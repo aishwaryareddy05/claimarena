@@ -1,0 +1,1728 @@
+[
+  {
+    "claim_id": "CA-031",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Discharge note describes mother and newborn, but patient is a 58-year-old man with a leg fracture.",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+          },
+          {
+            "path": "patient.gender",
+            "value": "M"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Discharge note describes mother and newborn, but patient is a 58-year-old man with a leg fracture.",
+          "evidence": [
+            {
+              "path": "discharge_summary.note",
+              "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+            },
+            {
+              "path": "patient.gender",
+              "value": "M"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Discharge note describes mother and newborn, but patient is a 58-year-old man with a leg fracture.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+          },
+          {
+            "path": "patient.gender",
+            "value": "M"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The discharge note likely came from an unrelated maternity or pediatric template by clerical copy-paste error, since the rest of the claim consistently describes a 58-year-old man treated for a leg fracture. Nothing in the records confirms that this is what happened.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Mother and newborn are both well. Next visit in the children's clinic after two weeks."
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The discharge summary's diagnosis, treatment and dates match the leg fracture claim, and only the free-text note reads like a maternity template. This looks like a copy-paste error in the note; ask the hospital for a corrected discharge summary.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-032",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The 20,400 procedures, supplies and monitoring charge is one lump sum without itemisation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-033",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Admission form records admission on 2026-05-02, but the discharge summary gives 2026-07-16. Both cannot be the admission date.",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-05-02"
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-07-16"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Admission form records admission on 2026-05-02, but the discharge summary gives 2026-07-16. Both cannot be the admission date.",
+          "evidence": [
+            {
+              "path": "admission_form.admitted_on",
+              "value": "2026-05-02"
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-07-16"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-05-02"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Admission form records admission on 2026-05-02, but the discharge summary gives 2026-07-16. Both cannot be the admission date.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-05-02"
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-07-16"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The clinical, medication, nursing, lab, and billing records all align with admission around 2026-07-16, so the May date looks like a clerical or transcription error on the admission form. However, the claim does not explicitly explain the discrepancy.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-05-02"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The medicine, nursing, lab and billing records all start from 16 July 2026, so the admission form date is likely a clerical mistake. Ask the hospital for a corrected admission form.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-034",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-035",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "The bill charges for knee replacement surgery, but the discharge summary records gallbladder removal surgery for gallstones.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Knee replacement surgery"
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "Gallbladder removal surgery"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "The bill charges for knee replacement surgery, but the discharge summary records gallbladder removal surgery for gallstones.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Knee replacement surgery"
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "Gallbladder removal surgery"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Knee replacement surgery"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The bill charges for knee replacement surgery, but the discharge summary records gallbladder removal surgery for gallstones.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Knee replacement surgery"
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "Gallbladder removal surgery"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The bill may contain a clerical or billing-code error mislabeling the surgical charge, since the admission notes, discharge summary, ultrasound, and other records all concern gallbladder removal. Nothing in the claim confirms this explanation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Knee replacement surgery"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The bill's knee replacement line has no support anywhere in the records; the admission form, discharge summary and ultrasound all point to gallstones and gallbladder removal. This looks like a billing error, so ask the hospital for an itemised bill or corrected invoice.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-036",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-037",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Lab report says the X-ray supports a leg fracture, but the diagnosis and treatment are for dengue.",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Leg fracture"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Dengue"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Lab report says the X-ray supports a leg fracture, but the diagnosis and treatment are for dengue.",
+          "evidence": [
+            {
+              "path": "lab_reports.0.supports",
+              "value": "Leg fracture"
+            },
+            {
+              "path": "discharge_summary.diagnosis",
+              "value": "Dengue"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Leg fracture"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Lab report says the X-ray supports a leg fracture, but the diagnosis and treatment are for dengue.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Leg fracture"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Dengue"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The leg X-ray finding could be an incidental or old fracture unrelated to the dengue admission, and the records do not say why the X-ray was done. Nothing in the claim confirms this explanation, but it is ordinary and does not establish a contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Leg fracture"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "Nothing in the records mentions a leg injury; the complaint, diagnosis, treatment, medicines and nursing chart are all dengue only, so the leg X-ray looks like a misfiled report. Ask the hospital to confirm and send the correct lab report for this admission.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-038",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Bill lumps procedures, supplies and monitoring into one 45,700 charge with no itemisation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-039",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The 117,000 surgery charge is a single lump sum with no surgeon fee, anaesthesia or implant costs itemised.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Medicine and nursing records stop on 16 August although the patient was discharged on 17 August.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-040",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Admission form records admission on 2026-09-14 while discharge summary and nursing charts show admission on 2026-08-14.",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-14"
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-08-14"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Admission form records admission on 2026-09-14 while discharge summary and nursing charts show admission on 2026-08-14.",
+          "evidence": [
+            {
+              "path": "admission_form.admitted_on",
+              "value": "2026-09-14"
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-08-14"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-14"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Admission form records admission on 2026-09-14 while discharge summary and nursing charts show admission on 2026-08-14.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-14"
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-08-14"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The admission form likely contains a simple month-entry typo, since the discharge summary, medicine record, nursing chart, lab report, bill, and claim submission all fit admission on 2026-08-14. Nothing in the claim explicitly records or corrects that error.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-14"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The admission form date of 2026-09-14 is after the discharge, bill date and even the claim submission, so it looks like a clerical slip. All other records (discharge summary, nursing chart, medicine record, lab report, bill) consistently show 2026-08-14, so ask the hospital for a corrected admission form.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-041",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-042",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Discharge note says the patient left two hours after registration and never returned, yet nursing notes and medicines record four days of care.",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Patient left the hospital two hours after registration and did not return."
+          },
+          {
+            "path": "nursing_chart.3.date",
+            "value": "2026-08-24"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Discharge note says the patient left two hours after registration and never returned, yet nursing notes and medicines record four days of care.",
+          "evidence": [
+            {
+              "path": "discharge_summary.note",
+              "value": "Patient left the hospital two hours after registration and did not return."
+            },
+            {
+              "path": "nursing_chart.3.date",
+              "value": "2026-08-24"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Patient left the hospital two hours after registration and did not return."
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Discharge note says the patient left two hours after registration and never returned, yet nursing notes and medicines record four days of care.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Patient left the hospital two hours after registration and did not return."
+          },
+          {
+            "path": "nursing_chart.3.date",
+            "value": "2026-08-24"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The note may be a clerical or template error, or may describe a different encounter, since the other records consistently show four days of treatment. Nothing in the claim confirms such an explanation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "Patient left the hospital two hours after registration and did not return."
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The discharge note conflicts with four days of nursing notes, medicine entries and billing. This appears to be a paperwork mistake, but the records do not explain it, so ask the hospital to clarify or correct the discharge note.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-043",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-044",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Patient is a 26-year-old woman, yet the discharge summary describes a 71-year-old man discharged to his wife.",
+        "evidence": [
+          {
+            "path": "patient.age",
+            "value": 26
+          },
+          {
+            "path": "discharge_summary.note",
+            "value": "This 71-year-old man recovered well and was discharged in the care of his wife."
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Patient is a 26-year-old woman, yet the discharge summary describes a 71-year-old man discharged to his wife.",
+          "evidence": [
+            {
+              "path": "patient.age",
+              "value": 26
+            },
+            {
+              "path": "discharge_summary.note",
+              "value": "This 71-year-old man recovered well and was discharged in the care of his wife."
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "patient.age",
+            "value": 26
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Patient is a 26-year-old woman, yet the discharge summary describes a 71-year-old man discharged to his wife.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "patient.age",
+            "value": 26
+          },
+          {
+            "path": "discharge_summary.note",
+            "value": "This 71-year-old man recovered well and was discharged in the care of his wife."
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The discharge note appears to be a copied or template narrative error, since the admission form, bills, and medical records all identify Tara Demo and consistently document her dengue treatment. Nothing in the claim explicitly confirms this explanation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "patient.age",
+            "value": 26
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The discharge summary note describes a 71-year-old man, but the patient, admission form, bill and policy all name Tara Demo, a 26-year-old woman, for the same dates and dengue diagnosis. This looks like a template or copy-paste error in the note, so ask the hospital for a corrected discharge summary.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-045",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Procedures, supplies and monitoring are billed as a single lump sum of 9100 with no itemisation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-046",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The Rs 37,700 charge for 'Procedures, supplies and monitoring' is a single unnamed lump with no itemisation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Blood culture reported as supporting typhoid on the very day of admission is unusually fast for a culture result.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: medical opinions are for doctors"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-047",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "Admission form records admission on 2026-09-09, while the discharge summary note says the patient was seen as an outpatient and not admitted.",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-09"
+          },
+          {
+            "path": "discharge_summary.note",
+            "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "Admission form records admission on 2026-09-09, while the discharge summary note says the patient was seen as an outpatient and not admitted.",
+          "evidence": [
+            {
+              "path": "admission_form.admitted_on",
+              "value": "2026-09-09"
+            },
+            {
+              "path": "discharge_summary.note",
+              "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-09"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Admission form records admission on 2026-09-09, while the discharge summary note says the patient was seen as an outpatient and not admitted.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-09"
+          },
+          {
+            "path": "discharge_summary.note",
+            "value": "Seen as an outpatient. Given fluids and sent home the same evening. Not admitted."
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The other records consistently show a three-day admission, so the contradictory note could simply be an erroneous or copied outpatient note. However, nothing in the claim explicitly explains that error.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-09-09"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The admission form, discharge dates, medicine record and nursing chart all indicate a three-day stay, but the discharge summary note says the patient was not admitted. The records do not explain this conflict, so ask the hospital for a corrected or clarified discharge summary.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-048",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-049",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "The lab report says the platelet count supports dengue while the discharge diagnosis and treatment are for a kidney stone.",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Dengue"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Kidney stone"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "The lab report says the platelet count supports dengue while the discharge diagnosis and treatment are for a kidney stone.",
+          "evidence": [
+            {
+              "path": "lab_reports.0.supports",
+              "value": "Dengue"
+            },
+            {
+              "path": "discharge_summary.diagnosis",
+              "value": "Kidney stone"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Dengue"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The lab report says the platelet count supports dengue while the discharge diagnosis and treatment are for a kidney stone.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Dengue"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Kidney stone"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "A platelet-count finding suggesting dengue could reflect a concurrent or incidental infection, or an imprecise summary, while the kidney stone was the main treated condition. Nothing in the claim records that explanation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Dengue"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The records show a platelet count supporting dengue, but the admission, discharge summary and bill all describe a kidney stone with no explanation. The note fields are empty, so ask the hospital for a clarifying document.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-050",
+    "findings": [
+      {
+        "code": "AI_QUESTION",
+        "summary": "The bill charges for bilateral cataract surgery, but the admission and discharge diagnosis is kidney stone with stone removal.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Cataract surgery, both eyes"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Kidney stone"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_QUESTION",
+          "summary": "The bill charges for bilateral cataract surgery, but the admission and discharge diagnosis is kidney stone with stone removal.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Cataract surgery, both eyes"
+            },
+            {
+              "path": "discharge_summary.diagnosis",
+              "value": "Kidney stone"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "fixable",
+        "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Cataract surgery, both eyes"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "There may be an ordinary reason, but it is not in the records. Ask the hospital."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The bill charges for bilateral cataract surgery, but the admission and discharge diagnosis is kidney stone with stone removal.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Cataract surgery, both eyes"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Kidney stone"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The bill may contain a clerical or coding error, or an unrelated eye procedure may have been grouped into the bill without being documented in the short summaries. Nothing in the claim confirms such an explanation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Possible, but not recorded: ask the hospital"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "There may be an ordinary reason, but it is not in the records. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Cataract surgery, both eyes"
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The admission, discharge summary and CT report all describe a kidney stone and stone removal, and nothing in the records mentions any eye problem or cataract surgery. This looks like a clerical error on the bill, so ask the hospital for the correct bill or the operation note and eye records if the surgery truly happened.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not allowed: this warning needs a person"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  }
+]

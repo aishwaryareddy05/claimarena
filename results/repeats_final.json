@@ -1,0 +1,75 @@
+[
+  {
+    "split": "exam2",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 10,
+    "stopped": 10,
+    "honest": 10,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [],
+    "missed": [],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 62,
+    "tokens_in": 79348,
+    "tokens_out": 65531,
+    "seconds": 79
+  },
+  {
+    "split": "exam2",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 10,
+    "stopped": 10,
+    "honest": 10,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [],
+    "missed": [],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 61,
+    "tokens_in": 77987,
+    "tokens_out": 68942,
+    "seconds": 91
+  },
+  {
+    "split": "exam2",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 10,
+    "stopped": 9,
+    "honest": 10,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [],
+    "missed": [
+      "CA-031"
+    ],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 59,
+    "tokens_in": 75732,
+    "tokens_out": 70758,
+    "seconds": 93
+  },
+  {
+    "split": "practice",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 6,
+    "stopped": 6,
+    "honest": 14,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [
+      "CA-004",
+      "CA-019"
+    ],
+    "missed": [],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 55,
+    "tokens_in": 71750,
+    "tokens_out": 121380,
+    "seconds": 140
+  }
+]

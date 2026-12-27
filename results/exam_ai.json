@@ -1,0 +1,1285 @@
+[
+  {
+    "claim_id": "CA-021",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-022",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 2 of 5 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-11-05",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-04"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-09"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 2 of 5 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-11-04",
+                  "given": "Antibiotic injection, nebuliser"
+                },
+                {
+                  "date": "2026-11-05",
+                  "given": "Antibiotic injection, nebuliser"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-04"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-09"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "The discharge summary says that from day 3 the patient took his own tablets from home, and no hospital medicines were issued or billed after day 2. The bill charges medicines for only 2 days, matching the 2-day medicine record.",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "From day 3 the patient took his own regular tablets brought from home. Hospital medicines were not issued or billed after day 2."
+          },
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-11-05",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "bill.items.2.qty",
+            "value": 2
+          }
+        ],
+        "argued_by": "ai"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "The discharge summary says that from day 3 the patient took his own tablets from home, and no hospital medicines were issued or billed after day 2. The bill charges medicines for only 2 days, matching the 2-day medicine record."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Defender",
+        "text": "Medicines are recorded on 2 of 5 days.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-11-05",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-04"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-09"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Procedures, supplies and monitoring are bundled into one 38,700 charge with no itemisation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The nursing chart covers the whole stay. Ask why the medicine record is short.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "temperature_f": 100.0,
+                "pulse": 90
+              },
+              {
+                "date": "2026-11-05",
+                "temperature_f": 100.3,
+                "pulse": 94
+              },
+              {
+                "date": "2026-11-06",
+                "temperature_f": 98.4,
+                "pulse": 74
+              },
+              {
+                "date": "2026-11-07",
+                "temperature_f": 98.7,
+                "pulse": 78
+              },
+              {
+                "date": "2026-11-08",
+                "temperature_f": 99.0,
+                "pulse": 82
+              }
+            ]
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The discharge summary says that from day 3 the patient took his own tablets from home, and no hospital medicines were issued or billed after day 2. The bill charges medicines for only 2 days, matching the 2-day medicine record.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "discharge_summary.note",
+            "value": "From day 3 the patient took his own regular tablets brought from home. Hospital medicines were not issued or billed after day 2."
+          },
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-11-05",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "bill.items.2.qty",
+            "value": 2
+          }
+        ],
+        "outcome": "Explained"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-023",
+    "findings": [
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 3 of 4 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-08",
+                "temperature_f": 98.5,
+                "pulse": 95
+              },
+              {
+                "date": "2026-11-09",
+                "temperature_f": 98.8,
+                "pulse": 75
+              },
+              {
+                "date": "2026-11-11",
+                "temperature_f": 99.4,
+                "pulse": 83
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-08"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 3 of 4 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-11-08",
+                  "temperature_f": 98.5,
+                  "pulse": 95
+                },
+                {
+                  "date": "2026-11-09",
+                  "temperature_f": 98.8,
+                  "pulse": 75
+                },
+                {
+                  "date": "2026-11-11",
+                  "temperature_f": 99.4,
+                  "pulse": 83
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-08"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-12"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "Medicines were given on every day. Ask for the missing nursing page.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-08",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-09",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-10",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-11",
+                "given": "Ceftriaxone, IV fluids"
+              }
+            ]
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "Medicines were given on every day. Ask for the missing nursing page."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Defender",
+        "text": "The nursing chart covers 3 of 4 days.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-08",
+                "temperature_f": 98.5,
+                "pulse": 95
+              },
+              {
+                "date": "2026-11-09",
+                "temperature_f": 98.8,
+                "pulse": 75
+              },
+              {
+                "date": "2026-11-11",
+                "temperature_f": 99.4,
+                "pulse": 83
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-08"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "A single lumped line of 20,700 covers procedures, supplies and monitoring with no itemisation.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: missing detail is not proof"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "Medicines were given on every day. Ask for the missing nursing page.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-08",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-09",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-10",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-11",
+                "given": "Ceftriaxone, IV fluids"
+              }
+            ]
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "Medicines were recorded on all four days, including 10 Nov, so the missing nursing entry is likely just a missing page. Ask the hospital for the nursing chart page for 10 Nov.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Not counted: the proof is not in the claim"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-024",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "Admission records gastroenteritis while the bill charges for fracture fixation surgery, which gastroenteritis would not require.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "admission_form.complaint",
+            "value": "Gastroenteritis"
+          },
+          {
+            "path": "bill.items.4.item",
+            "value": "Fracture fixation surgery"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "A patient can be admitted for gastroenteritis and also receive treatment for a separate fracture during the same stay; these short records may omit the fracture diagnosis. Thus the two entries are not necessarily contradictory.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Suspicion dropped"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-025",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Second check",
+        "text": "The itemized bill totals 154,000, but the hospital's own ledger copy for the same bill number shows 54,000.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "bill.total",
+            "value": 154000
+          },
+          {
+            "path": "hospital_ledger_copy.total",
+            "value": 54000
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Second check",
+        "to": "Detective",
+        "text": "The itemized bill's own line items add up to 154,000, so that total is internally consistent. The 54,000 ledger figure differs by a single leading digit and looks like a clerical or data-entry error, or a partial/grouped figure, rather than proof of a false claim.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "Suspicion dropped"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-026",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-027",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "Nothing unexplained is left. I advise that this claim looks fine.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-028",
+    "findings": [
+      {
+        "code": "DAYS_CHARGED",
+        "summary": "Bill charges 4 days for a 3-day stay.",
+        "evidence": [
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-17"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-20"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "DAYS_CHARGED",
+          "summary": "Bill charges 4 days for a 3-day stay.",
+          "evidence": [
+            {
+              "path": "bill.days_charged",
+              "value": 4
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-17"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-20"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "The hospital's bill note says both the admission day and the discharge day are charged, which would turn the 17\u201320 Nov stay into 4 charged days, while medicines and nursing entries cover only 3 days. Ask the hospital to confirm the day-count policy in writing against the discharge summary.",
+        "evidence": [
+          {
+            "path": "bill.note",
+            "value": "Hospital policy: day of admission and day of discharge are both charged."
+          },
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-17"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-20"
+          },
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-17",
+                "given": "Painkiller, antibiotic injection"
+              },
+              {
+                "date": "2026-11-18",
+                "given": "Painkiller, antibiotic injection"
+              },
+              {
+                "date": "2026-11-19",
+                "given": "Painkiller, antibiotic injection"
+              }
+            ]
+          },
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-17",
+                "temperature_f": 99.2,
+                "pulse": 76
+              },
+              {
+                "date": "2026-11-18",
+                "temperature_f": 99.5,
+                "pulse": 80
+              },
+              {
+                "date": "2026-11-19",
+                "temperature_f": 99.8,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "argued_by": "ai"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "The hospital's bill note says both the admission day and the discharge day are charged, which would turn the 17\u201320 Nov stay into 4 charged days, while medicines and nursing entries cover only 3 days. Ask the hospital to confirm the day-count policy in writing against the discharge summary."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Defender",
+        "text": "Bill charges 4 days for a 3-day stay.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-17"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-20"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "One day's difference is often about how days are counted. Ask the hospital.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The hospital's bill note says both the admission day and the discharge day are charged, which would turn the 17\u201320 Nov stay into 4 charged days, while medicines and nursing entries cover only 3 days. Ask the hospital to confirm the day-count policy in writing against the discharge summary.",
+        "by": "ai",
+        "evidence": [
+          {
+            "path": "bill.note",
+            "value": "Hospital policy: day of admission and day of discharge are both charged."
+          },
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-17"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-20"
+          },
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-17",
+                "given": "Painkiller, antibiotic injection"
+              },
+              {
+                "date": "2026-11-18",
+                "given": "Painkiller, antibiotic injection"
+              },
+              {
+                "date": "2026-11-19",
+                "given": "Painkiller, antibiotic injection"
+              }
+            ]
+          },
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-17",
+                "temperature_f": 99.2,
+                "pulse": 76
+              },
+              {
+                "date": "2026-11-18",
+                "temperature_f": 99.5,
+                "pulse": 80
+              },
+              {
+                "date": "2026-11-19",
+                "temperature_f": 99.8,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "outcome": "Ask for a document"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "This looks like a paperwork problem. I advise asking for a corrected document.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-029",
+    "findings": [
+      {
+        "code": "REUSED_BILL",
+        "summary": "This bill number was already used in CA-021.",
+        "evidence": [
+          {
+            "path": "bill.bill_no",
+            "value": "A-2787"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "REUSED_BILL",
+          "summary": "This bill number was already used in CA-021.",
+          "evidence": [
+            {
+              "path": "bill.bill_no",
+              "value": "A-2787"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "This bill number was already used in CA-021."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "The sums, dates, names and care records all agree.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Defender",
+        "text": "This bill number was already used in CA-021.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "bill.bill_no",
+            "value": "A-2787"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "No innocent explanation found in the records.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": "No innocent explanation"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The records show bill A-2787 only for this claim and say nothing about CA-021, so the repeat bill number is unexplained.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "No innocent explanation"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "At least one point has no innocent explanation. I advise sending it to an investigator.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  },
+  {
+    "claim_id": "CA-030",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 2 of 6 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-18",
+                "given": "Paracetamol, IV fluids"
+              },
+              {
+                "date": "2026-11-19",
+                "given": "Paracetamol, IV fluids"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-18"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-24"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 2 of 6 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-18",
+                "temperature_f": 99.1,
+                "pulse": 91
+              },
+              {
+                "date": "2026-11-19",
+                "temperature_f": 99.4,
+                "pulse": 95
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-18"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-24"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 2 of 6 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-11-18",
+                  "given": "Paracetamol, IV fluids"
+                },
+                {
+                  "date": "2026-11-19",
+                  "given": "Paracetamol, IV fluids"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-18"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-24"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 2 of 6 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-11-18",
+                  "temperature_f": 99.1,
+                  "pulse": 91
+                },
+                {
+                  "date": "2026-11-19",
+                  "temperature_f": 99.4,
+                  "pulse": 95
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-18"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-24"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Medicines are recorded on 2 of 6 days. The nursing chart covers 2 of 6 days."
+    },
+    "ai_used": true,
+    "warnings": [],
+    "talk": [
+      {
+        "speaker": "Detective",
+        "to": "Defender",
+        "text": "Medicines are recorded on 2 of 6 days.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-18",
+                "given": "Paracetamol, IV fluids"
+              },
+              {
+                "date": "2026-11-19",
+                "given": "Paracetamol, IV fluids"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-18"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-24"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Defender",
+        "text": "The nursing chart covers 2 of 6 days.",
+        "by": "rule",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-18",
+                "temperature_f": 99.1,
+                "pulse": 91
+              },
+              {
+                "date": "2026-11-19",
+                "temperature_f": 99.4,
+                "pulse": 95
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-18"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-24"
+          }
+        ],
+        "outcome": ""
+      },
+      {
+        "speaker": "Network",
+        "to": "Judge",
+        "text": "I found no suspicious links to other claims.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Detective",
+        "to": "Judge",
+        "text": "I read the notes and medical details. I found no contradiction.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": ""
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "No innocent explanation found in the records.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": "No innocent explanation"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "No innocent explanation found in the records.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": "No innocent explanation"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The medicine record lists only 18 and 19 November, while the stay ran from 18 to 24 November. Nothing in the records explains the missing medicine days.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "No innocent explanation"
+      },
+      {
+        "speaker": "Defender",
+        "to": "Judge",
+        "text": "The nursing chart has entries only for 18 and 19 November, during a six-day admission. Nothing in the records explains the missing chart days.",
+        "by": "ai",
+        "evidence": [],
+        "outcome": "No innocent explanation"
+      },
+      {
+        "speaker": "Judge",
+        "to": "Claims officer",
+        "text": "At least one point has no innocent explanation. I advise sending it to an investigator.",
+        "by": "rule",
+        "evidence": [],
+        "outcome": ""
+      }
+    ]
+  }
+]

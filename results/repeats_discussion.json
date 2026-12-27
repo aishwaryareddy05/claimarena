@@ -1,0 +1,101 @@
+[
+  {
+    "split": "exam2",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 10,
+    "stopped": 8,
+    "honest": 10,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [],
+    "missed": [
+      "CA-040",
+      "CA-049"
+    ],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 46,
+    "tokens_in": 58743,
+    "tokens_out": 36167,
+    "seconds": 51
+  },
+  {
+    "split": "exam2",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 10,
+    "stopped": 9,
+    "honest": 10,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [],
+    "missed": [
+      "CA-049"
+    ],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 50,
+    "tokens_in": 64000,
+    "tokens_out": 47981,
+    "seconds": 74
+  },
+  {
+    "split": "exam2",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 10,
+    "stopped": 8,
+    "honest": 10,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [],
+    "missed": [
+      "CA-031",
+      "CA-040"
+    ],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 46,
+    "tokens_in": 58194,
+    "tokens_out": 37224,
+    "seconds": 54
+  },
+  {
+    "split": "practice",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 6,
+    "stopped": 6,
+    "honest": 14,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [
+      "CA-004",
+      "CA-019"
+    ],
+    "missed": [],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 31,
+    "tokens_in": 40114,
+    "tokens_out": 52570,
+    "seconds": 74
+  },
+  {
+    "split": "practice",
+    "model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "fakes": 6,
+    "stopped": 6,
+    "honest": 14,
+    "by_hand": [],
+    "suspected": 0,
+    "asked": [
+      "CA-004",
+      "CA-019"
+    ],
+    "missed": [],
+    "ai_failed": 0,
+    "claims": 20,
+    "calls": 33,
+    "tokens_in": 42829,
+    "tokens_out": 64237,
+    "seconds": 90
+  }
+]

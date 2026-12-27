@@ -1,0 +1,518 @@
+[
+  {
+    "claim_id": "CA-021",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-022",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 2 of 5 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-11-05",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-04"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-09"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 2 of 5 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-11-04",
+                  "given": "Antibiotic injection, nebuliser"
+                },
+                {
+                  "date": "2026-11-05",
+                  "given": "Antibiotic injection, nebuliser"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-04"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-09"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "The nursing chart covers the whole stay. Ask why the medicine record is short.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-04",
+                "temperature_f": 100.0,
+                "pulse": 90
+              },
+              {
+                "date": "2026-11-05",
+                "temperature_f": 100.3,
+                "pulse": 94
+              },
+              {
+                "date": "2026-11-06",
+                "temperature_f": 98.4,
+                "pulse": 74
+              },
+              {
+                "date": "2026-11-07",
+                "temperature_f": 98.7,
+                "pulse": 78
+              },
+              {
+                "date": "2026-11-08",
+                "temperature_f": 99.0,
+                "pulse": 82
+              }
+            ]
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "The nursing chart covers the whole stay. Ask why the medicine record is short."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-023",
+    "findings": [
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 3 of 4 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-08",
+                "temperature_f": 98.5,
+                "pulse": 95
+              },
+              {
+                "date": "2026-11-09",
+                "temperature_f": 98.8,
+                "pulse": 75
+              },
+              {
+                "date": "2026-11-11",
+                "temperature_f": 99.4,
+                "pulse": 83
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-08"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 3 of 4 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-11-08",
+                  "temperature_f": 98.5,
+                  "pulse": 95
+                },
+                {
+                  "date": "2026-11-09",
+                  "temperature_f": 98.8,
+                  "pulse": 75
+                },
+                {
+                  "date": "2026-11-11",
+                  "temperature_f": 99.4,
+                  "pulse": 83
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-08"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-12"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "Medicines were given on every day. Ask for the missing nursing page.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-08",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-09",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-10",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-11",
+                "given": "Ceftriaxone, IV fluids"
+              }
+            ]
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "Medicines were given on every day. Ask for the missing nursing page."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-024",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-025",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-026",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-027",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-028",
+    "findings": [
+      {
+        "code": "DAYS_CHARGED",
+        "summary": "Bill charges 4 days for a 3-day stay.",
+        "evidence": [
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-17"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-20"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "DAYS_CHARGED",
+          "summary": "Bill charges 4 days for a 3-day stay.",
+          "evidence": [
+            {
+              "path": "bill.days_charged",
+              "value": 4
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-17"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-20"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "One day's difference is often about how days are counted. Ask the hospital.",
+        "evidence": [
+          {
+            "path": "bill.days_charged",
+            "value": 4
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "One day's difference is often about how days are counted. Ask the hospital."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-029",
+    "findings": [
+      {
+        "code": "REUSED_BILL",
+        "summary": "This bill number was already used in CA-021.",
+        "evidence": [
+          {
+            "path": "bill.bill_no",
+            "value": "A-2787"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "REUSED_BILL",
+          "summary": "This bill number was already used in CA-021.",
+          "evidence": [
+            {
+              "path": "bill.bill_no",
+              "value": "A-2787"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "This bill number was already used in CA-021."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-030",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 2 of 6 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-18",
+                "given": "Paracetamol, IV fluids"
+              },
+              {
+                "date": "2026-11-19",
+                "given": "Paracetamol, IV fluids"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-18"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-24"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 2 of 6 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-18",
+                "temperature_f": 99.1,
+                "pulse": 91
+              },
+              {
+                "date": "2026-11-19",
+                "temperature_f": 99.4,
+                "pulse": 95
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-18"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-24"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 2 of 6 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-11-18",
+                  "given": "Paracetamol, IV fluids"
+                },
+                {
+                  "date": "2026-11-19",
+                  "given": "Paracetamol, IV fluids"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-18"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-24"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 2 of 6 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-11-18",
+                  "temperature_f": 99.1,
+                  "pulse": 91
+                },
+                {
+                  "date": "2026-11-19",
+                  "temperature_f": 99.4,
+                  "pulse": 95
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-18"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-24"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Medicines are recorded on 2 of 6 days. The nursing chart covers 2 of 6 days."
+    },
+    "ai_used": false,
+    "warnings": []
+  }
+]

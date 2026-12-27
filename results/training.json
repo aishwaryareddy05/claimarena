@@ -1,0 +1,163 @@
+{
+ "about": {
+  "honest": 1500,
+  "fake": 300,
+  "rounds": 5,
+  "trees": 200,
+  "tested_on": {
+   "honest": 1000,
+   "fake": 120
+  },
+  "before": {
+   "caught": 62.5,
+   "wrong": 1.4
+  },
+  "after": {
+   "caught": 91.7,
+   "wrong": 2.5
+  }
+ },
+ "features": [
+  "medicine_qty_per_day",
+  "medicine_coverage",
+  "nursing_coverage",
+  "same_items",
+  "same_bank",
+  "same_phone",
+  "same_vitals",
+  "flat_vitals",
+  "cost_per_day"
+ ],
+ "weight": [
+  0.2253,
+  0.0356,
+  0.0298,
+  0.2143,
+  0.2149,
+  0.0131,
+  0.0,
+  0.2242,
+  0.0429
+ ],
+ "rows": [
+  {
+   "kind": "honest",
+   "days": 6,
+   "treatment": "Fracture fixation surgery",
+   "total": 83570,
+   "numbers": [
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    20.0,
+    13.93
+   ]
+  },
+  {
+   "kind": "same_bill_new_number",
+   "days": 5,
+   "treatment": "Gallbladder removal surgery",
+   "total": 57980,
+   "numbers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    16.0,
+    11.6
+   ]
+  },
+  {
+   "kind": "copied_care_record",
+   "days": 5,
+   "treatment": "Gallbladder removal surgery",
+   "total": 67270,
+   "numbers": [
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    13.45
+   ]
+  },
+  {
+   "kind": "extra_medicines",
+   "days": 5,
+   "treatment": "Appendix removal surgery",
+   "total": 89020,
+   "numbers": [
+    1.4,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    18.0,
+    17.8
+   ]
+  },
+  {
+   "kind": "reused_bill",
+   "days": 2,
+   "treatment": "Fracture fixation surgery",
+   "total": 111300,
+   "numbers": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    55.65
+   ]
+  },
+  {
+   "kind": "short_records",
+   "days": 5,
+   "treatment": "Fracture fixation surgery",
+   "total": 88310,
+   "numbers": [
+    1.0,
+    0.4,
+    0.4,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    17.66
+   ]
+  },
+  {
+   "kind": "ghost_group",
+   "days": 2,
+   "treatment": "IV fluids and monitoring",
+   "total": 20230,
+   "numbers": [
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    1.0,
+    10.12
+   ]
+  }
+ ]
+}

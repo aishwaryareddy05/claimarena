@@ -1,0 +1,1194 @@
+[
+  {
+    "claim_id": "CA-021",
+    "submitted_on": "2026-11-10",
+    "patient": {
+      "name": "Harish Demo",
+      "age": 48,
+      "gender": "M",
+      "phone": "00000-11507",
+      "bank_account_ref": "TEST-BANK-4781"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-7583",
+      "insured_name": "Harish Demo",
+      "start_date": "2023-12-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Sunrise Test Hospital",
+      "city": "Hyderabad"
+    },
+    "admission_form": {
+      "patient_name": "Harish Demo",
+      "admitted_on": "2026-11-06",
+      "complaint": "Kidney stone",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-06",
+      "discharged_on": "2026-11-08",
+      "diagnosis": "Kidney stone",
+      "treatment": "Stone removal procedure",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "A-2787",
+      "bill_date": "2026-11-08",
+      "patient_name": "Harish Demo",
+      "days_charged": 2,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 2,
+          "rate": 3000,
+          "amount": 6000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 2,
+          "rate": 800,
+          "amount": 1600
+        },
+        {
+          "item": "Medicines",
+          "qty": 2,
+          "rate": 900,
+          "amount": 1800
+        },
+        {
+          "item": "CT scan",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Stone removal procedure",
+          "qty": 1,
+          "rate": 65100,
+          "amount": 65100
+        }
+      ],
+      "total": 76000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-06",
+        "given": "Painkiller, IV fluids"
+      },
+      {
+        "date": "2026-11-07",
+        "given": "Painkiller, IV fluids"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-06",
+        "temperature_f": 99.5,
+        "pulse": 79
+      },
+      {
+        "date": "2026-11-07",
+        "temperature_f": 99.8,
+        "pulse": 83
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-06",
+        "test": "CT scan",
+        "supports": "Kidney stone"
+      }
+    ],
+    "claimed_amount": 76000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "A-2787",
+      "total": 76000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-022",
+    "submitted_on": "2026-11-11",
+    "patient": {
+      "name": "Arjun Sample",
+      "age": 70,
+      "gender": "M",
+      "phone": "00000-12466",
+      "bank_account_ref": "TEST-BANK-5278"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-7954",
+      "insured_name": "Arjun Sample",
+      "start_date": "2023-07-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Lakeview Test Hospital",
+      "city": "Warangal"
+    },
+    "admission_form": {
+      "patient_name": "Arjun Sample",
+      "admitted_on": "2026-11-04",
+      "complaint": "Pneumonia",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-04",
+      "discharged_on": "2026-11-09",
+      "diagnosis": "Pneumonia",
+      "treatment": "IV antibiotics and oxygen",
+      "note": "From day 3 the patient took his own regular tablets brought from home. Hospital medicines were not issued or billed after day 2."
+    },
+    "bill": {
+      "bill_no": "B-2906",
+      "bill_date": "2026-11-09",
+      "patient_name": "Arjun Sample",
+      "days_charged": 5,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 5,
+          "rate": 3000,
+          "amount": 15000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 5,
+          "rate": 800,
+          "amount": 4000
+        },
+        {
+          "item": "Medicines",
+          "qty": 2,
+          "rate": 900,
+          "amount": 1800
+        },
+        {
+          "item": "Chest X-ray",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Procedures, supplies and monitoring",
+          "qty": 1,
+          "rate": 38700,
+          "amount": 38700
+        }
+      ],
+      "total": 61000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-04",
+        "given": "Antibiotic injection, nebuliser"
+      },
+      {
+        "date": "2026-11-05",
+        "given": "Antibiotic injection, nebuliser"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-04",
+        "temperature_f": 100.0,
+        "pulse": 90
+      },
+      {
+        "date": "2026-11-05",
+        "temperature_f": 100.3,
+        "pulse": 94
+      },
+      {
+        "date": "2026-11-06",
+        "temperature_f": 98.4,
+        "pulse": 74
+      },
+      {
+        "date": "2026-11-07",
+        "temperature_f": 98.7,
+        "pulse": 78
+      },
+      {
+        "date": "2026-11-08",
+        "temperature_f": 99.0,
+        "pulse": 82
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-04",
+        "test": "Chest X-ray",
+        "supports": "Pneumonia"
+      }
+    ],
+    "claimed_amount": 61000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "B-2906",
+      "total": 61000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-023",
+    "submitted_on": "2026-11-14",
+    "patient": {
+      "name": "Meena Demo",
+      "age": 44,
+      "gender": "F",
+      "phone": "00000-12603",
+      "bank_account_ref": "TEST-BANK-5349"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-8007",
+      "insured_name": "Meena Demo",
+      "start_date": "2023-08-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Green Leaf Test Hospital",
+      "city": "Hyderabad"
+    },
+    "admission_form": {
+      "patient_name": "Meena Demo",
+      "admitted_on": "2026-11-08",
+      "complaint": "Typhoid",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-08",
+      "discharged_on": "2026-11-12",
+      "diagnosis": "Typhoid",
+      "treatment": "IV antibiotics",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "C-2923",
+      "bill_date": "2026-11-12",
+      "patient_name": "Meena Demo",
+      "days_charged": 4,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 4,
+          "rate": 3000,
+          "amount": 12000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 4,
+          "rate": 800,
+          "amount": 3200
+        },
+        {
+          "item": "Medicines",
+          "qty": 4,
+          "rate": 900,
+          "amount": 3600
+        },
+        {
+          "item": "Blood culture",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Procedures, supplies and monitoring",
+          "qty": 1,
+          "rate": 20700,
+          "amount": 20700
+        }
+      ],
+      "total": 41000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-08",
+        "given": "Ceftriaxone, IV fluids"
+      },
+      {
+        "date": "2026-11-09",
+        "given": "Ceftriaxone, IV fluids"
+      },
+      {
+        "date": "2026-11-10",
+        "given": "Ceftriaxone, IV fluids"
+      },
+      {
+        "date": "2026-11-11",
+        "given": "Ceftriaxone, IV fluids"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-08",
+        "temperature_f": 98.5,
+        "pulse": 95
+      },
+      {
+        "date": "2026-11-09",
+        "temperature_f": 98.8,
+        "pulse": 75
+      },
+      {
+        "date": "2026-11-11",
+        "temperature_f": 99.4,
+        "pulse": 83
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-08",
+        "test": "Blood culture",
+        "supports": "Typhoid"
+      }
+    ],
+    "claimed_amount": 41000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "C-2923",
+      "total": 41000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-024",
+    "submitted_on": "2026-11-15",
+    "patient": {
+      "name": "Usha Sample",
+      "age": 40,
+      "gender": "F",
+      "phone": "00000-13973",
+      "bank_account_ref": "TEST-BANK-6059"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-8537",
+      "insured_name": "Usha Sample",
+      "start_date": "2023-06-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Nandana Test Hospital",
+      "city": "Vijayawada"
+    },
+    "admission_form": {
+      "patient_name": "Usha Sample",
+      "admitted_on": "2026-11-10",
+      "complaint": "Gastroenteritis",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-10",
+      "discharged_on": "2026-11-13",
+      "diagnosis": "Gastroenteritis",
+      "treatment": "Fracture fixation surgery",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "D-3093",
+      "bill_date": "2026-11-13",
+      "patient_name": "Usha Sample",
+      "days_charged": 3,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 3,
+          "rate": 3000,
+          "amount": 9000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 3,
+          "rate": 800,
+          "amount": 2400
+        },
+        {
+          "item": "Medicines",
+          "qty": 3,
+          "rate": 900,
+          "amount": 2700
+        },
+        {
+          "item": "Stool test",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Fracture fixation surgery",
+          "qty": 1,
+          "rate": 110400,
+          "amount": 110400
+        }
+      ],
+      "total": 126000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-10",
+        "given": "IV fluids, anti-nausea injection"
+      },
+      {
+        "date": "2026-11-11",
+        "given": "IV fluids, anti-nausea injection"
+      },
+      {
+        "date": "2026-11-12",
+        "given": "IV fluids, anti-nausea injection"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-10",
+        "temperature_f": 98.9,
+        "pulse": 73
+      },
+      {
+        "date": "2026-11-11",
+        "temperature_f": 99.2,
+        "pulse": 77
+      },
+      {
+        "date": "2026-11-12",
+        "temperature_f": 99.5,
+        "pulse": 81
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-10",
+        "test": "Stool test",
+        "supports": "Gastroenteritis"
+      }
+    ],
+    "claimed_amount": 126000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "D-3093",
+      "total": 126000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-025",
+    "submitted_on": "2026-11-16",
+    "patient": {
+      "name": "Vikram Demo",
+      "age": 45,
+      "gender": "M",
+      "phone": "00000-14110",
+      "bank_account_ref": "TEST-BANK-6130"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-8590",
+      "insured_name": "Vikram Demo",
+      "start_date": "2023-07-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Lakeview Test Hospital",
+      "city": "Warangal"
+    },
+    "admission_form": {
+      "patient_name": "Vikram Demo",
+      "admitted_on": "2026-11-11",
+      "complaint": "Appendicitis",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-11",
+      "discharged_on": "2026-11-14",
+      "diagnosis": "Appendicitis",
+      "treatment": "Appendix removal surgery",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "B-3110",
+      "bill_date": "2026-11-14",
+      "patient_name": "Vikram Demo",
+      "days_charged": 3,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 3,
+          "rate": 3000,
+          "amount": 9000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 3,
+          "rate": 800,
+          "amount": 2400
+        },
+        {
+          "item": "Medicines",
+          "qty": 3,
+          "rate": 900,
+          "amount": 2700
+        },
+        {
+          "item": "Abdominal ultrasound",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Appendix removal surgery",
+          "qty": 1,
+          "rate": 138400,
+          "amount": 138400
+        }
+      ],
+      "total": 154000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-11",
+        "given": "Antibiotic injection, painkiller"
+      },
+      {
+        "date": "2026-11-12",
+        "given": "Antibiotic injection, painkiller"
+      },
+      {
+        "date": "2026-11-13",
+        "given": "Antibiotic injection, painkiller"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-11",
+        "temperature_f": 99.6,
+        "pulse": 78
+      },
+      {
+        "date": "2026-11-12",
+        "temperature_f": 99.9,
+        "pulse": 82
+      },
+      {
+        "date": "2026-11-13",
+        "temperature_f": 100.2,
+        "pulse": 86
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-11",
+        "test": "Abdominal ultrasound",
+        "supports": "Appendicitis"
+      }
+    ],
+    "claimed_amount": 154000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "B-3110",
+      "total": 54000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-026",
+    "submitted_on": "2026-11-18",
+    "patient": {
+      "name": "Divya Sample",
+      "age": 31,
+      "gender": "F",
+      "phone": "00000-11370",
+      "bank_account_ref": "TEST-BANK-4710"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-7530",
+      "insured_name": "Divya Sample",
+      "start_date": "2023-11-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Nandana Test Hospital",
+      "city": "Vijayawada"
+    },
+    "admission_form": {
+      "patient_name": "Divya Sample",
+      "admitted_on": "2026-11-12",
+      "complaint": "Dengue",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-12",
+      "discharged_on": "2026-11-16",
+      "diagnosis": "Dengue",
+      "treatment": "IV fluids and monitoring",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "D-2770",
+      "bill_date": "2026-11-16",
+      "patient_name": "Divya Sample",
+      "days_charged": 4,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 4,
+          "rate": 3000,
+          "amount": 12000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 4,
+          "rate": 800,
+          "amount": 3200
+        },
+        {
+          "item": "Medicines",
+          "qty": 4,
+          "rate": 900,
+          "amount": 3600
+        },
+        {
+          "item": "Platelet count",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Procedures, supplies and monitoring",
+          "qty": 1,
+          "rate": 26700,
+          "amount": 26700
+        }
+      ],
+      "total": 47000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-12",
+        "given": "Paracetamol, IV fluids"
+      },
+      {
+        "date": "2026-11-13",
+        "given": "Paracetamol, IV fluids"
+      },
+      {
+        "date": "2026-11-14",
+        "given": "Paracetamol, IV fluids"
+      },
+      {
+        "date": "2026-11-15",
+        "given": "Paracetamol, IV fluids"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-12",
+        "temperature_f": 98.8,
+        "pulse": 74
+      },
+      {
+        "date": "2026-11-13",
+        "temperature_f": 99.1,
+        "pulse": 78
+      },
+      {
+        "date": "2026-11-14",
+        "temperature_f": 99.4,
+        "pulse": 82
+      },
+      {
+        "date": "2026-11-15",
+        "temperature_f": 99.7,
+        "pulse": 86
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-12",
+        "test": "Platelet count",
+        "supports": "Dengue"
+      }
+    ],
+    "claimed_amount": 47000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "D-2770",
+      "total": 47000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-027",
+    "submitted_on": "2026-11-20",
+    "patient": {
+      "name": "Sunita Demo",
+      "age": 39,
+      "gender": "F",
+      "phone": "00000-11644",
+      "bank_account_ref": "TEST-BANK-4852"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-7636",
+      "insured_name": "Sunita Demo",
+      "start_date": "2023-01-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Green Leaf Test Hospital",
+      "city": "Hyderabad"
+    },
+    "admission_form": {
+      "patient_name": "Sunita Demo",
+      "admitted_on": "2026-11-15",
+      "complaint": "Appendicitis",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-15",
+      "discharged_on": "2026-11-18",
+      "diagnosis": "Appendicitis",
+      "treatment": "Appendix removal surgery",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "C-2804",
+      "bill_date": "2026-11-18",
+      "patient_name": "Sunita Demo",
+      "days_charged": 3,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 3,
+          "rate": 3000,
+          "amount": 9000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 3,
+          "rate": 800,
+          "amount": 2400
+        },
+        {
+          "item": "Medicines",
+          "qty": 3,
+          "rate": 900,
+          "amount": 2700
+        },
+        {
+          "item": "Abdominal ultrasound",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Appendix removal surgery",
+          "qty": 1,
+          "rate": 53400,
+          "amount": 53400
+        }
+      ],
+      "total": 69000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-15",
+        "given": "Antibiotic injection, painkiller"
+      },
+      {
+        "date": "2026-11-16",
+        "given": "Antibiotic injection, painkiller"
+      },
+      {
+        "date": "2026-11-17",
+        "given": "Antibiotic injection, painkiller"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-15",
+        "temperature_f": 100.2,
+        "pulse": 84
+      },
+      {
+        "date": "2026-11-16",
+        "temperature_f": 100.5,
+        "pulse": 88
+      },
+      {
+        "date": "2026-11-17",
+        "temperature_f": 98.6,
+        "pulse": 92
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-15",
+        "test": "Abdominal ultrasound",
+        "supports": "Appendicitis"
+      }
+    ],
+    "claimed_amount": 69000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "C-2804",
+      "total": 69000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-028",
+    "submitted_on": "2026-11-22",
+    "patient": {
+      "name": "Naveen Sample",
+      "age": 36,
+      "gender": "M",
+      "phone": "00000-12740",
+      "bank_account_ref": "TEST-BANK-5420"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-8060",
+      "insured_name": "Naveen Sample",
+      "start_date": "2023-09-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Nandana Test Hospital",
+      "city": "Vijayawada"
+    },
+    "admission_form": {
+      "patient_name": "Naveen Sample",
+      "admitted_on": "2026-11-17",
+      "complaint": "Leg fracture",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-17",
+      "discharged_on": "2026-11-20",
+      "diagnosis": "Leg fracture",
+      "treatment": "Fracture fixation surgery",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "D-2940",
+      "bill_date": "2026-11-20",
+      "patient_name": "Naveen Sample",
+      "days_charged": 4,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 4,
+          "rate": 3000,
+          "amount": 12000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 3,
+          "rate": 800,
+          "amount": 2400
+        },
+        {
+          "item": "Medicines",
+          "qty": 3,
+          "rate": 900,
+          "amount": 2700
+        },
+        {
+          "item": "Leg X-ray",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Fracture fixation surgery",
+          "qty": 1,
+          "rate": 90400,
+          "amount": 90400
+        }
+      ],
+      "total": 109000,
+      "note": "Hospital policy: day of admission and day of discharge are both charged."
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-17",
+        "given": "Painkiller, antibiotic injection"
+      },
+      {
+        "date": "2026-11-18",
+        "given": "Painkiller, antibiotic injection"
+      },
+      {
+        "date": "2026-11-19",
+        "given": "Painkiller, antibiotic injection"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-17",
+        "temperature_f": 99.2,
+        "pulse": 76
+      },
+      {
+        "date": "2026-11-18",
+        "temperature_f": 99.5,
+        "pulse": 80
+      },
+      {
+        "date": "2026-11-19",
+        "temperature_f": 99.8,
+        "pulse": 84
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-17",
+        "test": "Leg X-ray",
+        "supports": "Leg fracture"
+      }
+    ],
+    "claimed_amount": 109000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "D-2940",
+      "total": 109000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-029",
+    "submitted_on": "2026-11-24",
+    "patient": {
+      "name": "Dinesh Demo",
+      "age": 51,
+      "gender": "M",
+      "phone": "00000-13836",
+      "bank_account_ref": "TEST-BANK-5988"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-8484",
+      "insured_name": "Dinesh Demo",
+      "start_date": "2023-05-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Sunrise Test Hospital",
+      "city": "Hyderabad"
+    },
+    "admission_form": {
+      "patient_name": "Dinesh Demo",
+      "admitted_on": "2026-11-20",
+      "complaint": "Kidney stone",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-20",
+      "discharged_on": "2026-11-22",
+      "diagnosis": "Kidney stone",
+      "treatment": "Stone removal procedure",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "A-2787",
+      "bill_date": "2026-11-22",
+      "patient_name": "Dinesh Demo",
+      "days_charged": 2,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 2,
+          "rate": 3000,
+          "amount": 6000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 2,
+          "rate": 800,
+          "amount": 1600
+        },
+        {
+          "item": "Medicines",
+          "qty": 2,
+          "rate": 900,
+          "amount": 1800
+        },
+        {
+          "item": "CT scan",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Stone removal procedure",
+          "qty": 1,
+          "rate": 65100,
+          "amount": 65100
+        }
+      ],
+      "total": 76000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-20",
+        "given": "Painkiller, IV fluids"
+      },
+      {
+        "date": "2026-11-21",
+        "given": "Painkiller, IV fluids"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-20",
+        "temperature_f": 100.4,
+        "pulse": 92
+      },
+      {
+        "date": "2026-11-21",
+        "temperature_f": 98.5,
+        "pulse": 72
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-20",
+        "test": "CT scan",
+        "supports": "Kidney stone"
+      }
+    ],
+    "claimed_amount": 76000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "A-2787",
+      "total": 76000,
+      "source": "Copy sent directly by the hospital"
+    }
+  },
+  {
+    "claim_id": "CA-030",
+    "submitted_on": "2026-11-26",
+    "patient": {
+      "name": "Prakash Demo",
+      "age": 53,
+      "gender": "M",
+      "phone": "00000-13151",
+      "bank_account_ref": "TEST-BANK-5633"
+    },
+    "policy": {
+      "policy_no": "TEST-HLTH-8219",
+      "insured_name": "Prakash Demo",
+      "start_date": "2023-12-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 500000
+    },
+    "hospital": {
+      "name": "Lakeview Test Hospital",
+      "city": "Warangal"
+    },
+    "admission_form": {
+      "patient_name": "Prakash Demo",
+      "admitted_on": "2026-11-18",
+      "complaint": "Dengue",
+      "note": ""
+    },
+    "discharge_summary": {
+      "admitted_on": "2026-11-18",
+      "discharged_on": "2026-11-24",
+      "diagnosis": "Dengue",
+      "treatment": "IV fluids and monitoring",
+      "note": ""
+    },
+    "bill": {
+      "bill_no": "B-2991",
+      "bill_date": "2026-11-24",
+      "patient_name": "Prakash Demo",
+      "days_charged": 6,
+      "items": [
+        {
+          "item": "Room and nursing",
+          "qty": 6,
+          "rate": 3000,
+          "amount": 18000
+        },
+        {
+          "item": "Doctor visits",
+          "qty": 6,
+          "rate": 800,
+          "amount": 4800
+        },
+        {
+          "item": "Medicines",
+          "qty": 6,
+          "rate": 900,
+          "amount": 5400
+        },
+        {
+          "item": "Platelet count",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "item": "Procedures, supplies and monitoring",
+          "qty": 1,
+          "rate": 62300,
+          "amount": 62300
+        }
+      ],
+      "total": 92000,
+      "note": ""
+    },
+    "medicine_record": [
+      {
+        "date": "2026-11-18",
+        "given": "Paracetamol, IV fluids"
+      },
+      {
+        "date": "2026-11-19",
+        "given": "Paracetamol, IV fluids"
+      }
+    ],
+    "nursing_chart": [
+      {
+        "date": "2026-11-18",
+        "temperature_f": 99.1,
+        "pulse": 91
+      },
+      {
+        "date": "2026-11-19",
+        "temperature_f": 99.4,
+        "pulse": 95
+      }
+    ],
+    "lab_reports": [
+      {
+        "date": "2026-11-18",
+        "test": "Platelet count",
+        "supports": "Dengue"
+      }
+    ],
+    "claimed_amount": 92000,
+    "sample_marker": "SYNTHETIC SAMPLE - NOT A REAL CLAIM",
+    "hospital_ledger_copy": {
+      "bill_no": "B-2991",
+      "total": 92000,
+      "source": "Copy sent directly by the hospital"
+    }
+  }
+]

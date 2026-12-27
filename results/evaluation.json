@@ -1,0 +1,236 @@
+{
+ "discussions": 76,
+ "agents": {
+  "Bill Reader": {
+   "first_right": 42,
+   "final_right": 72,
+   "talks": 76,
+   "said": 538,
+   "made_up": 0,
+   "examples": [],
+   "better": 31,
+   "worse": 1,
+   "first_to_worry": 8,
+   "false_worry": 1,
+   "honest": 34
+  },
+  "Medical Reviewer": {
+   "first_right": 48,
+   "final_right": 71,
+   "talks": 76,
+   "said": 341,
+   "made_up": 0,
+   "examples": [],
+   "better": 23,
+   "worse": 0,
+   "first_to_worry": 14,
+   "false_worry": 1,
+   "honest": 34
+  },
+  "Link Finder": {
+   "first_right": 52,
+   "final_right": 71,
+   "talks": 76,
+   "said": 75,
+   "made_up": 0,
+   "examples": [],
+   "better": 22,
+   "worse": 3,
+   "first_to_worry": 15,
+   "false_worry": 1,
+   "honest": 34
+  },
+  "Patient Defender": {
+   "first_right": 38,
+   "final_right": 70,
+   "talks": 76,
+   "said": 52,
+   "made_up": 0,
+   "examples": [],
+   "better": 33,
+   "worse": 1,
+   "first_to_worry": 1,
+   "false_worry": 1,
+   "honest": 34
+  }
+ },
+ "standard": {
+  "team_all": {
+   "tp": 40,
+   "fp": 1,
+   "fn": 2,
+   "tn": 33,
+   "accuracy": 0.961,
+   "precision": 0.976,
+   "recall": 0.952,
+   "f1": 0.964
+  },
+  "team_new": {
+   "tp": 22,
+   "fp": 0,
+   "fn": 2,
+   "tn": 12,
+   "accuracy": 0.944,
+   "precision": 1.0,
+   "recall": 0.917,
+   "f1": 0.957
+  },
+  "tools_all": {
+   "tp": 25,
+   "fp": 0,
+   "fn": 17,
+   "tn": 34,
+   "accuracy": 0.776,
+   "precision": 1.0,
+   "recall": 0.595,
+   "f1": 0.746
+  },
+  "agents": {
+   "Bill Reader": {
+    "before": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 34,
+     "tn": 34,
+     "accuracy": 0.553,
+     "precision": 1.0,
+     "recall": 0.19,
+     "f1": 0.32
+    },
+    "after": {
+     "tp": 39,
+     "fp": 1,
+     "fn": 3,
+     "tn": 33,
+     "accuracy": 0.947,
+     "precision": 0.975,
+     "recall": 0.929,
+     "f1": 0.951
+    }
+   },
+   "Medical Reviewer": {
+    "before": {
+     "tp": 15,
+     "fp": 1,
+     "fn": 27,
+     "tn": 33,
+     "accuracy": 0.632,
+     "precision": 0.938,
+     "recall": 0.357,
+     "f1": 0.517
+    },
+    "after": {
+     "tp": 38,
+     "fp": 1,
+     "fn": 4,
+     "tn": 33,
+     "accuracy": 0.934,
+     "precision": 0.974,
+     "recall": 0.905,
+     "f1": 0.938
+    }
+   },
+   "Link Finder": {
+    "before": {
+     "tp": 18,
+     "fp": 0,
+     "fn": 24,
+     "tn": 34,
+     "accuracy": 0.684,
+     "precision": 1.0,
+     "recall": 0.429,
+     "f1": 0.6
+    },
+    "after": {
+     "tp": 38,
+     "fp": 1,
+     "fn": 4,
+     "tn": 33,
+     "accuracy": 0.934,
+     "precision": 0.974,
+     "recall": 0.905,
+     "f1": 0.938
+    }
+   },
+   "Patient Defender": {
+    "before": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 38,
+     "tn": 34,
+     "accuracy": 0.5,
+     "precision": 1.0,
+     "recall": 0.095,
+     "f1": 0.174
+    },
+    "after": {
+     "tp": 37,
+     "fp": 1,
+     "fn": 5,
+     "tn": 33,
+     "accuracy": 0.921,
+     "precision": 0.974,
+     "recall": 0.881,
+     "f1": 0.925
+    }
+   }
+  }
+ },
+ "total": {
+  "fakes": 40,
+  "honest": 34
+ },
+ "steps": {
+  "1. A tool gives a warning": {
+   "fakes": 23,
+   "honest": 0
+  },
+  "2. At least one agent worries before talking": {
+   "fakes": 36,
+   "honest": 1
+  },
+  "   Two or more worry before talking": {
+   "fakes": 7,
+   "honest": 0
+  },
+  "3. Two or more worry after talking": {
+   "fakes": 36,
+   "honest": 1
+  },
+  "4. Final advice is not 'looks fine'": {
+   "fakes": 38,
+   "honest": 1
+  }
+ },
+ "only_by_talking": 2,
+ "lead_stepped_in": 2,
+ "failures": [
+  {
+   "claim": "CA-039",
+   "set": "exam2",
+   "fake": false,
+   "tool": false,
+   "before": 1,
+   "after": 4,
+   "advice": "ask_for_document"
+  },
+  {
+   "claim": "W81003-00061",
+   "set": "new",
+   "fake": true,
+   "tool": false,
+   "before": 0,
+   "after": 0,
+   "advice": "looks_fine"
+  },
+  {
+   "claim": "W81021-00061",
+   "set": "new",
+   "fake": true,
+   "tool": false,
+   "before": 0,
+   "after": 0,
+   "advice": "looks_fine"
+  }
+ ]
+}

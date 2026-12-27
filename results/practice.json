@@ -1,0 +1,1139 @@
+[
+  {
+    "claim_id": "CA-001",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-002",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-013.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-55501"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-013.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-55501"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "Family members sharing a phone. Both admission forms name each other.",
+        "evidence": [
+          {
+            "path": "admission_form.note",
+            "value": "Emergency contact and spouse: Geeta Sample. Same phone number."
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "Family members sharing a phone. Both admission forms name each other."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-003",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-004",
+    "findings": [
+      {
+        "code": "BILL_TOTAL",
+        "summary": "Bill items add up to Rs 57,000, but the total says Rs 57,900.",
+        "evidence": [
+          {
+            "path": "bill.total",
+            "value": 57900
+          },
+          {
+            "path": "bill.items.0.amount",
+            "value": 12000
+          },
+          {
+            "path": "bill.items.1.amount",
+            "value": 3200
+          },
+          {
+            "path": "bill.items.2.amount",
+            "value": 3600
+          },
+          {
+            "path": "bill.items.3.amount",
+            "value": 1500
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 36700
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "BILL_TOTAL",
+          "summary": "Bill items add up to Rs 57,000, but the total says Rs 57,900.",
+          "evidence": [
+            {
+              "path": "bill.total",
+              "value": 57900
+            },
+            {
+              "path": "bill.items.0.amount",
+              "value": 12000
+            },
+            {
+              "path": "bill.items.1.amount",
+              "value": 3200
+            },
+            {
+              "path": "bill.items.2.amount",
+              "value": 3600
+            },
+            {
+              "path": "bill.items.3.amount",
+              "value": 1500
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 36700
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "Small adding mistake. Ask for a corrected bill.",
+        "evidence": [
+          {
+            "path": "bill.total",
+            "value": 57900
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "Small adding mistake. Ask for a corrected bill."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-005",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-006",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-007",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-011, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-77704"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "SHARED_BANK",
+        "summary": "Money goes to the same bank account as CA-011, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.bank_account_ref",
+            "value": "TEST-BANK-9090"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "COPIED_VITALS",
+        "summary": "Temperature and pulse are identical, day by day, to CA-011, CA-014.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-05",
+                "temperature_f": 101.2,
+                "pulse": 96
+              },
+              {
+                "date": "2026-10-06",
+                "temperature_f": 100.4,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-07",
+                "temperature_f": 99.1,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-011, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-77704"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "SHARED_BANK",
+          "summary": "Money goes to the same bank account as CA-011, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.bank_account_ref",
+              "value": "TEST-BANK-9090"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "COPIED_VITALS",
+          "summary": "Temperature and pulse are identical, day by day, to CA-011, CA-014.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-05",
+                  "temperature_f": 101.2,
+                  "pulse": 96
+                },
+                {
+                  "date": "2026-10-06",
+                  "temperature_f": 100.4,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-07",
+                  "temperature_f": 99.1,
+                  "pulse": 84
+                }
+              ]
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Same phone number as CA-011, CA-014. Money goes to the same bank account as CA-011, CA-014. Temperature and pulse are identical, day by day, to CA-011, CA-014."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-008",
+    "findings": [
+      {
+        "code": "NAME_MISMATCH",
+        "summary": "The patient's name is not the same on every document.",
+        "evidence": [
+          {
+            "path": "patient.name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "policy.insured_name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "admission_form.patient_name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "bill.patient_name",
+            "value": "Venkatesh Smaple"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "NAME_MISMATCH",
+          "summary": "The patient's name is not the same on every document.",
+          "evidence": [
+            {
+              "path": "patient.name",
+              "value": "Venkatesh Sample"
+            },
+            {
+              "path": "policy.insured_name",
+              "value": "Venkatesh Sample"
+            },
+            {
+              "path": "admission_form.patient_name",
+              "value": "Venkatesh Sample"
+            },
+            {
+              "path": "bill.patient_name",
+              "value": "Venkatesh Smaple"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "Looks like a spelling slip. The other documents all match.",
+        "evidence": [
+          {
+            "path": "policy.insured_name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "admission_form.patient_name",
+            "value": "Venkatesh Sample"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "Looks like a spelling slip. The other documents all match."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-009",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-010",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 3 of 6 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-10-11",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-10-12",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-10-13",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-10-11"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-10-17"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 3 of 6 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-11",
+                "temperature_f": 98.4,
+                "pulse": 86
+              },
+              {
+                "date": "2026-10-12",
+                "temperature_f": 98.7,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-13",
+                "temperature_f": 99.0,
+                "pulse": 94
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-10-11"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-10-17"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 3 of 6 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-10-11",
+                  "given": "Antibiotic injection, nebuliser"
+                },
+                {
+                  "date": "2026-10-12",
+                  "given": "Antibiotic injection, nebuliser"
+                },
+                {
+                  "date": "2026-10-13",
+                  "given": "Antibiotic injection, nebuliser"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-10-11"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-10-17"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 3 of 6 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-11",
+                  "temperature_f": 98.4,
+                  "pulse": 86
+                },
+                {
+                  "date": "2026-10-12",
+                  "temperature_f": 98.7,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-13",
+                  "temperature_f": 99.0,
+                  "pulse": 94
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-10-11"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-10-17"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Medicines are recorded on 3 of 6 days. The nursing chart covers 3 of 6 days."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-011",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-007, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-77704"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "SHARED_BANK",
+        "summary": "Money goes to the same bank account as CA-007, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.bank_account_ref",
+            "value": "TEST-BANK-9090"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "COPIED_VITALS",
+        "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-014.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-16",
+                "temperature_f": 101.2,
+                "pulse": 96
+              },
+              {
+                "date": "2026-10-17",
+                "temperature_f": 100.4,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-18",
+                "temperature_f": 99.1,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-007, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-77704"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "SHARED_BANK",
+          "summary": "Money goes to the same bank account as CA-007, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.bank_account_ref",
+              "value": "TEST-BANK-9090"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "COPIED_VITALS",
+          "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-014.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-16",
+                  "temperature_f": 101.2,
+                  "pulse": 96
+                },
+                {
+                  "date": "2026-10-17",
+                  "temperature_f": 100.4,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-18",
+                  "temperature_f": 99.1,
+                  "pulse": 84
+                }
+              ]
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Same phone number as CA-007, CA-014. Money goes to the same bank account as CA-007, CA-014. Temperature and pulse are identical, day by day, to CA-007, CA-014."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-012",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-013",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-002.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-55501"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-002.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-55501"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "Family members sharing a phone. Both admission forms name each other.",
+        "evidence": [
+          {
+            "path": "admission_form.note",
+            "value": "Emergency contact and spouse: Ramesh Sample. Same phone number."
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "Family members sharing a phone. Both admission forms name each other."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-014",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-007, CA-011.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-77704"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "SHARED_BANK",
+        "summary": "Money goes to the same bank account as CA-007, CA-011.",
+        "evidence": [
+          {
+            "path": "patient.bank_account_ref",
+            "value": "TEST-BANK-9090"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "COPIED_VITALS",
+        "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-011.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-29",
+                "temperature_f": 101.2,
+                "pulse": 96
+              },
+              {
+                "date": "2026-10-30",
+                "temperature_f": 100.4,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-31",
+                "temperature_f": 99.1,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-007, CA-011.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-77704"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "SHARED_BANK",
+          "summary": "Money goes to the same bank account as CA-007, CA-011.",
+          "evidence": [
+            {
+              "path": "patient.bank_account_ref",
+              "value": "TEST-BANK-9090"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "COPIED_VITALS",
+          "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-011.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-29",
+                  "temperature_f": 101.2,
+                  "pulse": 96
+                },
+                {
+                  "date": "2026-10-30",
+                  "temperature_f": 100.4,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-31",
+                  "temperature_f": 99.1,
+                  "pulse": 84
+                }
+              ]
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Same phone number as CA-007, CA-011. Money goes to the same bank account as CA-007, CA-011. Temperature and pulse are identical, day by day, to CA-007, CA-011."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-015",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 2 of 5 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-01",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-02",
+                "given": "Ceftriaxone, IV fluids"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-01"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-06"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 2 of 5 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-01",
+                "temperature_f": 99.9,
+                "pulse": 81
+              },
+              {
+                "date": "2026-11-02",
+                "temperature_f": 100.2,
+                "pulse": 85
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-01"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-06"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 2 of 5 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-11-01",
+                  "given": "Ceftriaxone, IV fluids"
+                },
+                {
+                  "date": "2026-11-02",
+                  "given": "Ceftriaxone, IV fluids"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-01"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-06"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 2 of 5 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-11-01",
+                  "temperature_f": 99.9,
+                  "pulse": 81
+                },
+                {
+                  "date": "2026-11-02",
+                  "temperature_f": 100.2,
+                  "pulse": 85
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-01"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-06"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Medicines are recorded on 2 of 5 days. The nursing chart covers 2 of 5 days."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-016",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-017",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-018",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-019",
+    "findings": [
+      {
+        "code": "BILL_DATE",
+        "summary": "The bill is dated 33 days before discharge.",
+        "evidence": [
+          {
+            "path": "bill.bill_date",
+            "value": "2026-10-10"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "BILL_DATE",
+          "summary": "The bill is dated 33 days before discharge.",
+          "evidence": [
+            {
+              "path": "bill.bill_date",
+              "value": "2026-10-10"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-12"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "The care records agree on the real dates. Ask for a corrected bill.",
+        "evidence": [
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-10"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "The care records agree on the real dates. Ask for a corrected bill."
+    },
+    "ai_used": false,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-020",
+    "findings": [
+      {
+        "code": "REUSED_BILL",
+        "summary": "This bill number was already used in CA-012.",
+        "evidence": [
+          {
+            "path": "bill.bill_no",
+            "value": "C-2719"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "REUSED_BILL",
+          "summary": "This bill number was already used in CA-012.",
+          "evidence": [
+            {
+              "path": "bill.bill_no",
+              "value": "C-2719"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "This bill number was already used in CA-012."
+    },
+    "ai_used": false,
+    "warnings": []
+  }
+]

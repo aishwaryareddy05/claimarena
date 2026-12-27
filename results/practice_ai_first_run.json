@@ -1,0 +1,1972 @@
+[
+  {
+    "claim_id": "CA-001",
+    "findings": [
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The bill includes a single lump-sum charge of 10,100 for \"Procedures, supplies and monitoring,\" but no procedure, supply or monitoring record exists anywhere in the claim; the discharge summary lists treatment as only \"IV fluids,\" the medicine record shows only IV fluids and an anti-nausea injection, and the nursing chart contains only two days of temperature/pulse readings. A charge that large for procedures and monitoring is inconsistent with the documented care, even though the bill lines add up correctly to the total.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Procedures, supplies and monitoring"
+          },
+          {
+            "path": "bill.items.4.qty",
+            "value": 1
+          },
+          {
+            "path": "bill.items.4.rate",
+            "value": 10100
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 10100
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV fluids"
+          },
+          {
+            "path": "medicine_record.0.given",
+            "value": "IV fluids, anti-nausea injection"
+          },
+          {
+            "path": "medicine_record.1.given",
+            "value": "IV fluids, anti-nausea injection"
+          },
+          {
+            "path": "nursing_chart.0.temperature_f",
+            "value": 100.4
+          },
+          {
+            "path": "nursing_chart.0.pulse",
+            "value": 78
+          },
+          {
+            "path": "nursing_chart.1.temperature_f",
+            "value": 98.5
+          },
+          {
+            "path": "nursing_chart.1.pulse",
+            "value": 82
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The bill includes a single lump-sum charge of 10,100 for \"Procedures, supplies and monitoring,\" but no procedure, supply or monitoring record exists anywhere in the claim; the discharge summary lists treatment as only \"IV fluids,\" the medicine record shows only IV fluids and an anti-nausea injection, and the nursing chart contains only two days of temperature/pulse readings. A charge that large for procedures and monitoring is inconsistent with the documented care, even though the bill lines add up correctly to the total.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Procedures, supplies and monitoring"
+            },
+            {
+              "path": "bill.items.4.qty",
+              "value": 1
+            },
+            {
+              "path": "bill.items.4.rate",
+              "value": 10100
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 10100
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV fluids"
+            },
+            {
+              "path": "medicine_record.0.given",
+              "value": "IV fluids, anti-nausea injection"
+            },
+            {
+              "path": "medicine_record.1.given",
+              "value": "IV fluids, anti-nausea injection"
+            },
+            {
+              "path": "nursing_chart.0.temperature_f",
+              "value": 100.4
+            },
+            {
+              "path": "nursing_chart.0.pulse",
+              "value": 78
+            },
+            {
+              "path": "nursing_chart.1.temperature_f",
+              "value": 98.5
+            },
+            {
+              "path": "nursing_chart.1.pulse",
+              "value": 82
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "The bill includes a single lump-sum charge of 10,100 for \"Procedures, supplies and monitoring,\" but no procedure, supply or monitoring record exists anywhere in the claim; the discharge summary lists treatment as only \"IV fluids,\" the medicine record shows only IV fluids and an anti-nausea injection, and the nursing chart contains only two days of temperature/pulse readings. A charge that large for procedures and monitoring is inconsistent with the documented care, even though the bill lines add up correctly to the total."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-002",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-013.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-55501"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-013.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-55501"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "Family members sharing a phone. Both admission forms name each other.",
+        "evidence": [
+          {
+            "path": "admission_form.note",
+            "value": "Emergency contact and spouse: Geeta Sample. Same phone number."
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "Family members sharing a phone. Both admission forms name each other."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-003",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-004",
+    "findings": [
+      {
+        "code": "BILL_TOTAL",
+        "summary": "Bill items add up to Rs 57,000, but the total says Rs 57,900.",
+        "evidence": [
+          {
+            "path": "bill.total",
+            "value": 57900
+          },
+          {
+            "path": "bill.items.0.amount",
+            "value": 12000
+          },
+          {
+            "path": "bill.items.1.amount",
+            "value": 3200
+          },
+          {
+            "path": "bill.items.2.amount",
+            "value": 3600
+          },
+          {
+            "path": "bill.items.3.amount",
+            "value": 1500
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 36700
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "BILL_TOTAL",
+          "summary": "Bill items add up to Rs 57,000, but the total says Rs 57,900.",
+          "evidence": [
+            {
+              "path": "bill.total",
+              "value": 57900
+            },
+            {
+              "path": "bill.items.0.amount",
+              "value": 12000
+            },
+            {
+              "path": "bill.items.1.amount",
+              "value": 3200
+            },
+            {
+              "path": "bill.items.2.amount",
+              "value": 3600
+            },
+            {
+              "path": "bill.items.3.amount",
+              "value": 1500
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 36700
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "The five listed items add to Rs 57,000 (12,000 + 3,200 + 3,600 + 1,500 + 36,700), but the bill total is Rs 57,900. The hospital's own ledger copy repeats Rs 57,900 and the claim is for the same figure, so this is not a transcription slip on the claim side and no record explains the Rs 900 gap (it happens to equal one unit of the Rs 900 medicine rate, so a line item may have been left off). This looks like a billing paperwork error rather than a false charge; ask the hospital for a corrected, fully itemised bill showing what the extra Rs 900 is for.",
+        "evidence": [
+          {
+            "path": "bill.items",
+            "value": [
+              {
+                "item": "Room and nursing",
+                "qty": 4,
+                "rate": 3000,
+                "amount": 12000
+              },
+              {
+                "item": "Doctor visits",
+                "qty": 4,
+                "rate": 800,
+                "amount": 3200
+              },
+              {
+                "item": "Medicines",
+                "qty": 4,
+                "rate": 900,
+                "amount": 3600
+              },
+              {
+                "item": "Chest X-ray",
+                "qty": 1,
+                "rate": 1500,
+                "amount": 1500
+              },
+              {
+                "item": "Procedures, supplies and monitoring",
+                "qty": 1,
+                "rate": 36700,
+                "amount": 36700
+              }
+            ]
+          },
+          {
+            "path": "bill.total",
+            "value": 57900
+          },
+          {
+            "path": "hospital_ledger_copy.total",
+            "value": 57900
+          },
+          {
+            "path": "claimed_amount",
+            "value": 57900
+          }
+        ],
+        "argued_by": "ai"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "The five listed items add to Rs 57,000 (12,000 + 3,200 + 3,600 + 1,500 + 36,700), but the bill total is Rs 57,900. The hospital's own ledger copy repeats Rs 57,900 and the claim is for the same figure, so this is not a transcription slip on the claim side and no record explains the Rs 900 gap (it happens to equal one unit of the Rs 900 medicine rate, so a line item may have been left off). This looks like a billing paperwork error rather than a false charge; ask the hospital for a corrected, fully itemised bill showing what the extra Rs 900 is for."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-005",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-006",
+    "findings": [
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The discharge summary records oxygen as part of treatment, but the medicine administration record for every inpatient day (2026-10-02 to 2026-10-06) lists only \"Antibiotic injection, nebuliser\" \u2014 no oxygen administration is documented anywhere, and the nursing chart records only temperature and pulse. Conversely, nebuliser is recorded daily in the medicine record but no nebuliser/oxygen charge or supply appears in the itemized bill, which instead carries a single lump-sum \"Procedures, supplies and monitoring\" line.",
+        "evidence": [
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV antibiotics and oxygen"
+          },
+          {
+            "path": "medicine_record.0.given",
+            "value": "Antibiotic injection, nebuliser"
+          },
+          {
+            "path": "medicine_record.1.given",
+            "value": "Antibiotic injection, nebuliser"
+          },
+          {
+            "path": "medicine_record.2.given",
+            "value": "Antibiotic injection, nebuliser"
+          },
+          {
+            "path": "medicine_record.3.given",
+            "value": "Antibiotic injection, nebuliser"
+          },
+          {
+            "path": "medicine_record.4.given",
+            "value": "Antibiotic injection, nebuliser"
+          },
+          {
+            "path": "nursing_chart.0.temperature_f",
+            "value": 99.0
+          },
+          {
+            "path": "bill.items.4.item",
+            "value": "Procedures, supplies and monitoring"
+          }
+        ],
+        "found_by": "ai"
+      },
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "A single bill line \"Procedures, supplies and monitoring\" is charged at 39,000 (61% of the 64,000 total, qty 1), yet no procedure, monitoring or supply of any kind is documented in the discharge summary (treatment is limited to IV antibiotics and oxygen), the lab reports (only a chest X-ray), the medicine record, or the nursing chart. The billed amount has no clinical counterpart in the claim documents.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Procedures, supplies and monitoring"
+          },
+          {
+            "path": "bill.items.4.qty",
+            "value": 1
+          },
+          {
+            "path": "bill.items.4.rate",
+            "value": 39000
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 39000
+          },
+          {
+            "path": "bill.total",
+            "value": 64000
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV antibiotics and oxygen"
+          },
+          {
+            "path": "lab_reports.0.test",
+            "value": "Chest X-ray"
+          },
+          {
+            "path": "nursing_chart.4.temperature_f",
+            "value": 100.2
+          }
+        ],
+        "found_by": "ai"
+      },
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The nursing chart shows no clinical improvement during the stay: temperature rises steadily every recorded day from 99.0 F on 2026-10-02 to 100.2 F on 2026-10-06 (the day before discharge), with pulse also rising from 72 to 84 over the same period, while on antibiotic therapy. The chart stops on 2026-10-06 with no discharge-day (2026-10-07) vitals, and the discharge summary documents discharge with the same diagnosis and no note of resolved or improving infection \u2014 the last recorded observation conflicts with the discharge the following day.",
+        "evidence": [
+          {
+            "path": "nursing_chart.0.temperature_f",
+            "value": 99.0
+          },
+          {
+            "path": "nursing_chart.1.temperature_f",
+            "value": 99.3
+          },
+          {
+            "path": "nursing_chart.2.temperature_f",
+            "value": 99.6
+          },
+          {
+            "path": "nursing_chart.3.temperature_f",
+            "value": 99.9
+          },
+          {
+            "path": "nursing_chart.4.temperature_f",
+            "value": 100.2
+          },
+          {
+            "path": "nursing_chart.4.date",
+            "value": "2026-10-06"
+          },
+          {
+            "path": "nursing_chart.4.pulse",
+            "value": 84
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-10-07"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Pneumonia"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The discharge summary records oxygen as part of treatment, but the medicine administration record for every inpatient day (2026-10-02 to 2026-10-06) lists only \"Antibiotic injection, nebuliser\" \u2014 no oxygen administration is documented anywhere, and the nursing chart records only temperature and pulse. Conversely, nebuliser is recorded daily in the medicine record but no nebuliser/oxygen charge or supply appears in the itemized bill, which instead carries a single lump-sum \"Procedures, supplies and monitoring\" line.",
+          "evidence": [
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV antibiotics and oxygen"
+            },
+            {
+              "path": "medicine_record.0.given",
+              "value": "Antibiotic injection, nebuliser"
+            },
+            {
+              "path": "medicine_record.1.given",
+              "value": "Antibiotic injection, nebuliser"
+            },
+            {
+              "path": "medicine_record.2.given",
+              "value": "Antibiotic injection, nebuliser"
+            },
+            {
+              "path": "medicine_record.3.given",
+              "value": "Antibiotic injection, nebuliser"
+            },
+            {
+              "path": "medicine_record.4.given",
+              "value": "Antibiotic injection, nebuliser"
+            },
+            {
+              "path": "nursing_chart.0.temperature_f",
+              "value": 99.0
+            },
+            {
+              "path": "bill.items.4.item",
+              "value": "Procedures, supplies and monitoring"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "A single bill line \"Procedures, supplies and monitoring\" is charged at 39,000 (61% of the 64,000 total, qty 1), yet no procedure, monitoring or supply of any kind is documented in the discharge summary (treatment is limited to IV antibiotics and oxygen), the lab reports (only a chest X-ray), the medicine record, or the nursing chart. The billed amount has no clinical counterpart in the claim documents.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Procedures, supplies and monitoring"
+            },
+            {
+              "path": "bill.items.4.qty",
+              "value": 1
+            },
+            {
+              "path": "bill.items.4.rate",
+              "value": 39000
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 39000
+            },
+            {
+              "path": "bill.total",
+              "value": 64000
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV antibiotics and oxygen"
+            },
+            {
+              "path": "lab_reports.0.test",
+              "value": "Chest X-ray"
+            },
+            {
+              "path": "nursing_chart.4.temperature_f",
+              "value": 100.2
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The nursing chart shows no clinical improvement during the stay: temperature rises steadily every recorded day from 99.0 F on 2026-10-02 to 100.2 F on 2026-10-06 (the day before discharge), with pulse also rising from 72 to 84 over the same period, while on antibiotic therapy. The chart stops on 2026-10-06 with no discharge-day (2026-10-07) vitals, and the discharge summary documents discharge with the same diagnosis and no note of resolved or improving infection \u2014 the last recorded observation conflicts with the discharge the following day.",
+          "evidence": [
+            {
+              "path": "nursing_chart.0.temperature_f",
+              "value": 99.0
+            },
+            {
+              "path": "nursing_chart.1.temperature_f",
+              "value": 99.3
+            },
+            {
+              "path": "nursing_chart.2.temperature_f",
+              "value": 99.6
+            },
+            {
+              "path": "nursing_chart.3.temperature_f",
+              "value": 99.9
+            },
+            {
+              "path": "nursing_chart.4.temperature_f",
+              "value": 100.2
+            },
+            {
+              "path": "nursing_chart.4.date",
+              "value": "2026-10-06"
+            },
+            {
+              "path": "nursing_chart.4.pulse",
+              "value": 84
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-10-07"
+            },
+            {
+              "path": "discharge_summary.diagnosis",
+              "value": "Pneumonia"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "The discharge summary records oxygen as part of treatment, but the medicine administration record for every inpatient day (2026-10-02 to 2026-10-06) lists only \"Antibiotic injection, nebuliser\" \u2014 no oxygen administration is documented anywhere, and the nursing chart records only temperature and pulse. Conversely, nebuliser is recorded daily in the medicine record but no nebuliser/oxygen charge or supply appears in the itemized bill, which instead carries a single lump-sum \"Procedures, supplies and monitoring\" line. A single bill line \"Procedures, supplies and monitoring\" is charged at 39,000 (61% of the 64,000 total, qty 1), yet no procedure, monitoring or supply of any kind is documented in the discharge summary (treatment is limited to IV antibiotics and oxygen), the lab reports (only a chest X-ray), the medicine record, or the nursing chart. The billed amount has no clinical counterpart in the claim documents. The nursing chart shows no clinical improvement during the stay: temperature rises steadily every recorded day from 99.0 F on 2026-10-02 to 100.2 F on 2026-10-06 (the day before discharge), with pulse also rising from 72 to 84 over the same period, while on antibiotic therapy. The chart stops on 2026-10-06 with no discharge-day (2026-10-07) vitals, and the discharge summary documents discharge with the same diagnosis and no note of resolved or improving infection \u2014 the last recorded observation conflicts with the discharge the following day."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-007",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-011, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-77704"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "SHARED_BANK",
+        "summary": "Money goes to the same bank account as CA-011, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.bank_account_ref",
+            "value": "TEST-BANK-9090"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "COPIED_VITALS",
+        "summary": "Temperature and pulse are identical, day by day, to CA-011, CA-014.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-05",
+                "temperature_f": 101.2,
+                "pulse": 96
+              },
+              {
+                "date": "2026-10-06",
+                "temperature_f": 100.4,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-07",
+                "temperature_f": 99.1,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The bill includes a 42,400 line for \"Procedures, supplies and monitoring\", but the discharge summary's treatment is only \"IV fluids and monitoring\" and no procedure is documented anywhere in the claim (no OT/procedure note, and the only lab is a single platelet count). The billed procedures are unsupported by the clinical notes.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Procedures, supplies and monitoring"
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 42400
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV fluids and monitoring"
+          },
+          {
+            "path": "medicine_record.0.given",
+            "value": "Paracetamol, IV fluids"
+          },
+          {
+            "path": "lab_reports.0.test",
+            "value": "Platelet count"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-011, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-77704"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "SHARED_BANK",
+          "summary": "Money goes to the same bank account as CA-011, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.bank_account_ref",
+              "value": "TEST-BANK-9090"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "COPIED_VITALS",
+          "summary": "Temperature and pulse are identical, day by day, to CA-011, CA-014.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-05",
+                  "temperature_f": 101.2,
+                  "pulse": 96
+                },
+                {
+                  "date": "2026-10-06",
+                  "temperature_f": 100.4,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-07",
+                  "temperature_f": 99.1,
+                  "pulse": 84
+                }
+              ]
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The bill includes a 42,400 line for \"Procedures, supplies and monitoring\", but the discharge summary's treatment is only \"IV fluids and monitoring\" and no procedure is documented anywhere in the claim (no OT/procedure note, and the only lab is a single platelet count). The billed procedures are unsupported by the clinical notes.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Procedures, supplies and monitoring"
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 42400
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV fluids and monitoring"
+            },
+            {
+              "path": "medicine_record.0.given",
+              "value": "Paracetamol, IV fluids"
+            },
+            {
+              "path": "lab_reports.0.test",
+              "value": "Platelet count"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Same phone number as CA-011, CA-014. Money goes to the same bank account as CA-011, CA-014. Temperature and pulse are identical, day by day, to CA-011, CA-014. The bill includes a 42,400 line for \"Procedures, supplies and monitoring\", but the discharge summary's treatment is only \"IV fluids and monitoring\" and no procedure is documented anywhere in the claim (no OT/procedure note, and the only lab is a single platelet count). The billed procedures are unsupported by the clinical notes."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-008",
+    "findings": [
+      {
+        "code": "NAME_MISMATCH",
+        "summary": "The patient's name is not the same on every document.",
+        "evidence": [
+          {
+            "path": "patient.name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "policy.insured_name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "admission_form.patient_name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "bill.patient_name",
+            "value": "Venkatesh Smaple"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "NAME_MISMATCH",
+          "summary": "The patient's name is not the same on every document.",
+          "evidence": [
+            {
+              "path": "patient.name",
+              "value": "Venkatesh Sample"
+            },
+            {
+              "path": "policy.insured_name",
+              "value": "Venkatesh Sample"
+            },
+            {
+              "path": "admission_form.patient_name",
+              "value": "Venkatesh Sample"
+            },
+            {
+              "path": "bill.patient_name",
+              "value": "Venkatesh Smaple"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "Looks like a spelling slip. The other documents all match.",
+        "evidence": [
+          {
+            "path": "policy.insured_name",
+            "value": "Venkatesh Sample"
+          },
+          {
+            "path": "admission_form.patient_name",
+            "value": "Venkatesh Sample"
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "Looks like a spelling slip. The other documents all match."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-009",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-010",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 3 of 6 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-10-11",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-10-12",
+                "given": "Antibiotic injection, nebuliser"
+              },
+              {
+                "date": "2026-10-13",
+                "given": "Antibiotic injection, nebuliser"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-10-11"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-10-17"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 3 of 6 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-11",
+                "temperature_f": 98.4,
+                "pulse": 86
+              },
+              {
+                "date": "2026-10-12",
+                "temperature_f": 98.7,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-13",
+                "temperature_f": 99.0,
+                "pulse": 94
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-10-11"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-10-17"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 3 of 6 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-10-11",
+                  "given": "Antibiotic injection, nebuliser"
+                },
+                {
+                  "date": "2026-10-12",
+                  "given": "Antibiotic injection, nebuliser"
+                },
+                {
+                  "date": "2026-10-13",
+                  "given": "Antibiotic injection, nebuliser"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-10-11"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-10-17"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 3 of 6 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-11",
+                  "temperature_f": 98.4,
+                  "pulse": 86
+                },
+                {
+                  "date": "2026-10-12",
+                  "temperature_f": 98.7,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-13",
+                  "temperature_f": 99.0,
+                  "pulse": 94
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-10-11"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-10-17"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Medicines are recorded on 3 of 6 days. The nursing chart covers 3 of 6 days."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-011",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-007, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-77704"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "SHARED_BANK",
+        "summary": "Money goes to the same bank account as CA-007, CA-014.",
+        "evidence": [
+          {
+            "path": "patient.bank_account_ref",
+            "value": "TEST-BANK-9090"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "COPIED_VITALS",
+        "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-014.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-16",
+                "temperature_f": 101.2,
+                "pulse": 96
+              },
+              {
+                "date": "2026-10-17",
+                "temperature_f": 100.4,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-18",
+                "temperature_f": 99.1,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The bill includes a single line \"Procedures, supplies and monitoring\" charged at 33,400 (about 68% of the 49,000 total), but the discharge summary lists the treatment as only \"IV fluids\" and the medicine record for all three days lists only IV fluids and an anti-nausea injection. No procedure, supply-intensive therapy, or monitoring beyond routine temperature/pulse checks is documented anywhere in the claim, so the largest billed component is unsupported by the clinical records.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Procedures, supplies and monitoring"
+          },
+          {
+            "path": "bill.items.4.qty",
+            "value": 1
+          },
+          {
+            "path": "bill.items.4.rate",
+            "value": 33400
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 33400
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV fluids"
+          },
+          {
+            "path": "medicine_record.0.given",
+            "value": "IV fluids, anti-nausea injection"
+          },
+          {
+            "path": "medicine_record.1.given",
+            "value": "IV fluids, anti-nausea injection"
+          },
+          {
+            "path": "medicine_record.2.given",
+            "value": "IV fluids, anti-nausea injection"
+          },
+          {
+            "path": "nursing_chart.0.temperature_f",
+            "value": 101.2
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-007, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-77704"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "SHARED_BANK",
+          "summary": "Money goes to the same bank account as CA-007, CA-014.",
+          "evidence": [
+            {
+              "path": "patient.bank_account_ref",
+              "value": "TEST-BANK-9090"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "COPIED_VITALS",
+          "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-014.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-16",
+                  "temperature_f": 101.2,
+                  "pulse": 96
+                },
+                {
+                  "date": "2026-10-17",
+                  "temperature_f": 100.4,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-18",
+                  "temperature_f": 99.1,
+                  "pulse": 84
+                }
+              ]
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The bill includes a single line \"Procedures, supplies and monitoring\" charged at 33,400 (about 68% of the 49,000 total), but the discharge summary lists the treatment as only \"IV fluids\" and the medicine record for all three days lists only IV fluids and an anti-nausea injection. No procedure, supply-intensive therapy, or monitoring beyond routine temperature/pulse checks is documented anywhere in the claim, so the largest billed component is unsupported by the clinical records.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Procedures, supplies and monitoring"
+            },
+            {
+              "path": "bill.items.4.qty",
+              "value": 1
+            },
+            {
+              "path": "bill.items.4.rate",
+              "value": 33400
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 33400
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV fluids"
+            },
+            {
+              "path": "medicine_record.0.given",
+              "value": "IV fluids, anti-nausea injection"
+            },
+            {
+              "path": "medicine_record.1.given",
+              "value": "IV fluids, anti-nausea injection"
+            },
+            {
+              "path": "medicine_record.2.given",
+              "value": "IV fluids, anti-nausea injection"
+            },
+            {
+              "path": "nursing_chart.0.temperature_f",
+              "value": 101.2
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Same phone number as CA-007, CA-014. Money goes to the same bank account as CA-007, CA-014. Temperature and pulse are identical, day by day, to CA-007, CA-014. The bill includes a single line \"Procedures, supplies and monitoring\" charged at 33,400 (about 68% of the 49,000 total), but the discharge summary lists the treatment as only \"IV fluids\" and the medicine record for all three days lists only IV fluids and an anti-nausea injection. No procedure, supply-intensive therapy, or monitoring beyond routine temperature/pulse checks is documented anywhere in the claim, so the largest billed component is unsupported by the clinical records."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-012",
+    "findings": [
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The nursing chart records normal-range temperatures (98.9\u201399.8\u00b0F) and normal pulses (83\u201395) on every day of a 4-day admission labeled 'Typhoid' with 'IV antibiotics'; no febrile reading appears anywhere, and the temperature/pulse trend actually rises to its highest values on the last charted day (2026-10-23) just before discharge on 2026-10-24. The documented vitals are inconsistent with the stated acute infection and treatment.",
+        "evidence": [
+          {
+            "path": "admission_form.complaint",
+            "value": "Typhoid"
+          },
+          {
+            "path": "discharge_summary.diagnosis",
+            "value": "Typhoid"
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV antibiotics"
+          },
+          {
+            "path": "nursing_chart.0.temperature_f",
+            "value": 98.9
+          },
+          {
+            "path": "nursing_chart.0.pulse",
+            "value": 83
+          },
+          {
+            "path": "nursing_chart.3.temperature_f",
+            "value": 99.8
+          },
+          {
+            "path": "nursing_chart.3.pulse",
+            "value": 95
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-10-24"
+          }
+        ],
+        "found_by": "ai"
+      },
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The only laboratory report is a blood culture dated 2026-10-20, the same date as admission, and is already stated to 'supports Typhoid', while ceftriaxone was started the same day (2026-10-20). A blood culture supporting a typhoid diagnosis on the day of admission, with no separate result date and antibiotics begun before any culture turnaround, is internally inconsistent between the test record, admission date and medicine record.",
+        "evidence": [
+          {
+            "path": "lab_reports.0.date",
+            "value": "2026-10-20"
+          },
+          {
+            "path": "lab_reports.0.test",
+            "value": "Blood culture"
+          },
+          {
+            "path": "lab_reports.0.supports",
+            "value": "Typhoid"
+          },
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-10-20"
+          },
+          {
+            "path": "medicine_record.0.date",
+            "value": "2026-10-20"
+          },
+          {
+            "path": "medicine_record.0.given",
+            "value": "Ceftriaxone, IV fluids"
+          }
+        ],
+        "found_by": "ai"
+      },
+      {
+        "code": "AI_CONTRADICTION",
+        "summary": "The bill includes a lump-sum line 'Procedures, supplies and monitoring' of \u20b918,700 (48% of the \u20b939,000 total) with qty 1, but neither the discharge summary (treatment listed only as 'IV antibiotics'), the medicine record, the nursing chart nor the lab reports document any procedure, supply or monitoring that would correspond to this charge; the remaining itemized charges total \u20b920,300 and this line appears to complete the total without clinical support.",
+        "evidence": [
+          {
+            "path": "bill.items.4.item",
+            "value": "Procedures, supplies and monitoring"
+          },
+          {
+            "path": "bill.items.4.qty",
+            "value": 1
+          },
+          {
+            "path": "bill.items.4.rate",
+            "value": 18700
+          },
+          {
+            "path": "bill.items.4.amount",
+            "value": 18700
+          },
+          {
+            "path": "bill.total",
+            "value": 39000
+          },
+          {
+            "path": "discharge_summary.treatment",
+            "value": "IV antibiotics"
+          },
+          {
+            "path": "medicine_record.0.given",
+            "value": "Ceftriaxone, IV fluids"
+          },
+          {
+            "path": "lab_reports.0.test",
+            "value": "Blood culture"
+          }
+        ],
+        "found_by": "ai"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The nursing chart records normal-range temperatures (98.9\u201399.8\u00b0F) and normal pulses (83\u201395) on every day of a 4-day admission labeled 'Typhoid' with 'IV antibiotics'; no febrile reading appears anywhere, and the temperature/pulse trend actually rises to its highest values on the last charted day (2026-10-23) just before discharge on 2026-10-24. The documented vitals are inconsistent with the stated acute infection and treatment.",
+          "evidence": [
+            {
+              "path": "admission_form.complaint",
+              "value": "Typhoid"
+            },
+            {
+              "path": "discharge_summary.diagnosis",
+              "value": "Typhoid"
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV antibiotics"
+            },
+            {
+              "path": "nursing_chart.0.temperature_f",
+              "value": 98.9
+            },
+            {
+              "path": "nursing_chart.0.pulse",
+              "value": 83
+            },
+            {
+              "path": "nursing_chart.3.temperature_f",
+              "value": 99.8
+            },
+            {
+              "path": "nursing_chart.3.pulse",
+              "value": 95
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-10-24"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The only laboratory report is a blood culture dated 2026-10-20, the same date as admission, and is already stated to 'supports Typhoid', while ceftriaxone was started the same day (2026-10-20). A blood culture supporting a typhoid diagnosis on the day of admission, with no separate result date and antibiotics begun before any culture turnaround, is internally inconsistent between the test record, admission date and medicine record.",
+          "evidence": [
+            {
+              "path": "lab_reports.0.date",
+              "value": "2026-10-20"
+            },
+            {
+              "path": "lab_reports.0.test",
+              "value": "Blood culture"
+            },
+            {
+              "path": "lab_reports.0.supports",
+              "value": "Typhoid"
+            },
+            {
+              "path": "admission_form.admitted_on",
+              "value": "2026-10-20"
+            },
+            {
+              "path": "medicine_record.0.date",
+              "value": "2026-10-20"
+            },
+            {
+              "path": "medicine_record.0.given",
+              "value": "Ceftriaxone, IV fluids"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "AI_CONTRADICTION",
+          "summary": "The bill includes a lump-sum line 'Procedures, supplies and monitoring' of \u20b918,700 (48% of the \u20b939,000 total) with qty 1, but neither the discharge summary (treatment listed only as 'IV antibiotics'), the medicine record, the nursing chart nor the lab reports document any procedure, supply or monitoring that would correspond to this charge; the remaining itemized charges total \u20b920,300 and this line appears to complete the total without clinical support.",
+          "evidence": [
+            {
+              "path": "bill.items.4.item",
+              "value": "Procedures, supplies and monitoring"
+            },
+            {
+              "path": "bill.items.4.qty",
+              "value": 1
+            },
+            {
+              "path": "bill.items.4.rate",
+              "value": 18700
+            },
+            {
+              "path": "bill.items.4.amount",
+              "value": 18700
+            },
+            {
+              "path": "bill.total",
+              "value": 39000
+            },
+            {
+              "path": "discharge_summary.treatment",
+              "value": "IV antibiotics"
+            },
+            {
+              "path": "medicine_record.0.given",
+              "value": "Ceftriaxone, IV fluids"
+            },
+            {
+              "path": "lab_reports.0.test",
+              "value": "Blood culture"
+            }
+          ],
+          "found_by": "ai"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "The nursing chart records normal-range temperatures (98.9\u201399.8\u00b0F) and normal pulses (83\u201395) on every day of a 4-day admission labeled 'Typhoid' with 'IV antibiotics'; no febrile reading appears anywhere, and the temperature/pulse trend actually rises to its highest values on the last charted day (2026-10-23) just before discharge on 2026-10-24. The documented vitals are inconsistent with the stated acute infection and treatment. The only laboratory report is a blood culture dated 2026-10-20, the same date as admission, and is already stated to 'supports Typhoid', while ceftriaxone was started the same day (2026-10-20). A blood culture supporting a typhoid diagnosis on the day of admission, with no separate result date and antibiotics begun before any culture turnaround, is internally inconsistent between the test record, admission date and medicine record. The bill includes a lump-sum line 'Procedures, supplies and monitoring' of \u20b918,700 (48% of the \u20b939,000 total) with qty 1, but neither the discharge summary (treatment listed only as 'IV antibiotics'), the medicine record, the nursing chart nor the lab reports document any procedure, supply or monitoring that would correspond to this charge; the remaining itemized charges total \u20b920,300 and this line appears to complete the total without clinical support."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-013",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-002.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-55501"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-002.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-55501"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "cleared",
+        "reason": "Family members sharing a phone. Both admission forms name each other.",
+        "evidence": [
+          {
+            "path": "admission_form.note",
+            "value": "Emergency contact and spouse: Ramesh Sample. Same phone number."
+          }
+        ],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "Family members sharing a phone. Both admission forms name each other."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-014",
+    "findings": [
+      {
+        "code": "SHARED_PHONE",
+        "summary": "Same phone number as CA-007, CA-011.",
+        "evidence": [
+          {
+            "path": "patient.phone",
+            "value": "00000-77704"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "SHARED_BANK",
+        "summary": "Money goes to the same bank account as CA-007, CA-011.",
+        "evidence": [
+          {
+            "path": "patient.bank_account_ref",
+            "value": "TEST-BANK-9090"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "COPIED_VITALS",
+        "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-011.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-10-29",
+                "temperature_f": 101.2,
+                "pulse": 96
+              },
+              {
+                "date": "2026-10-30",
+                "temperature_f": 100.4,
+                "pulse": 90
+              },
+              {
+                "date": "2026-10-31",
+                "temperature_f": 99.1,
+                "pulse": 84
+              }
+            ]
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "SHARED_PHONE",
+          "summary": "Same phone number as CA-007, CA-011.",
+          "evidence": [
+            {
+              "path": "patient.phone",
+              "value": "00000-77704"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "SHARED_BANK",
+          "summary": "Money goes to the same bank account as CA-007, CA-011.",
+          "evidence": [
+            {
+              "path": "patient.bank_account_ref",
+              "value": "TEST-BANK-9090"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "COPIED_VITALS",
+          "summary": "Temperature and pulse are identical, day by day, to CA-007, CA-011.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-10-29",
+                  "temperature_f": 101.2,
+                  "pulse": 96
+                },
+                {
+                  "date": "2026-10-30",
+                  "temperature_f": 100.4,
+                  "pulse": 90
+                },
+                {
+                  "date": "2026-10-31",
+                  "temperature_f": 99.1,
+                  "pulse": 84
+                }
+              ]
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Same phone number as CA-007, CA-011. Money goes to the same bank account as CA-007, CA-011. Temperature and pulse are identical, day by day, to CA-007, CA-011."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-015",
+    "findings": [
+      {
+        "code": "MEDICINE_GAP",
+        "summary": "Medicines are recorded on 2 of 5 days.",
+        "evidence": [
+          {
+            "path": "medicine_record",
+            "value": [
+              {
+                "date": "2026-11-01",
+                "given": "Ceftriaxone, IV fluids"
+              },
+              {
+                "date": "2026-11-02",
+                "given": "Ceftriaxone, IV fluids"
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-01"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-06"
+          }
+        ],
+        "found_by": "rule"
+      },
+      {
+        "code": "NURSING_GAP",
+        "summary": "The nursing chart covers 2 of 5 days.",
+        "evidence": [
+          {
+            "path": "nursing_chart",
+            "value": [
+              {
+                "date": "2026-11-01",
+                "temperature_f": 99.9,
+                "pulse": 81
+              },
+              {
+                "date": "2026-11-02",
+                "temperature_f": 100.2,
+                "pulse": 85
+              }
+            ]
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-01"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-06"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "MEDICINE_GAP",
+          "summary": "Medicines are recorded on 2 of 5 days.",
+          "evidence": [
+            {
+              "path": "medicine_record",
+              "value": [
+                {
+                  "date": "2026-11-01",
+                  "given": "Ceftriaxone, IV fluids"
+                },
+                {
+                  "date": "2026-11-02",
+                  "given": "Ceftriaxone, IV fluids"
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-01"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-06"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      },
+      {
+        "finding": {
+          "code": "NURSING_GAP",
+          "summary": "The nursing chart covers 2 of 5 days.",
+          "evidence": [
+            {
+              "path": "nursing_chart",
+              "value": [
+                {
+                  "date": "2026-11-01",
+                  "temperature_f": 99.9,
+                  "pulse": 81
+                },
+                {
+                  "date": "2026-11-02",
+                  "temperature_f": 100.2,
+                  "pulse": 85
+                }
+              ]
+            },
+            {
+              "path": "discharge_summary.admitted_on",
+              "value": "2026-11-01"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-06"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "Medicines are recorded on 2 of 5 days. The nursing chart covers 2 of 5 days."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-016",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-017",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-018",
+    "findings": [],
+    "defences": [],
+    "verdict": {
+      "action": "looks_fine",
+      "reason": "All records agree."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-019",
+    "findings": [
+      {
+        "code": "BILL_DATE",
+        "summary": "The bill is dated 33 days before discharge.",
+        "evidence": [
+          {
+            "path": "bill.bill_date",
+            "value": "2026-10-10"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "BILL_DATE",
+          "summary": "The bill is dated 33 days before discharge.",
+          "evidence": [
+            {
+              "path": "bill.bill_date",
+              "value": "2026-10-10"
+            },
+            {
+              "path": "discharge_summary.discharged_on",
+              "value": "2026-11-12"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "fixable",
+        "reason": "The bill date is 33 days before the recorded discharge date, but the admission form, discharge summary, medicine record, nursing chart, and lab report all consistently place the stay on 2026-11-10 to 2026-11-12. This indicates a paperwork date error on the bill; ask the hospital for a corrected bill.",
+        "evidence": [
+          {
+            "path": "bill.bill_date",
+            "value": "2026-10-10"
+          },
+          {
+            "path": "discharge_summary.discharged_on",
+            "value": "2026-11-12"
+          },
+          {
+            "path": "discharge_summary.admitted_on",
+            "value": "2026-11-10"
+          },
+          {
+            "path": "admission_form.admitted_on",
+            "value": "2026-11-10"
+          },
+          {
+            "path": "medicine_record.0.date",
+            "value": "2026-11-10"
+          },
+          {
+            "path": "medicine_record.1.date",
+            "value": "2026-11-11"
+          },
+          {
+            "path": "nursing_chart.0.date",
+            "value": "2026-11-10"
+          },
+          {
+            "path": "nursing_chart.1.date",
+            "value": "2026-11-11"
+          },
+          {
+            "path": "lab_reports.0.date",
+            "value": "2026-11-10"
+          }
+        ],
+        "argued_by": "ai"
+      }
+    ],
+    "verdict": {
+      "action": "ask_for_document",
+      "reason": "The bill date is 33 days before the recorded discharge date, but the admission form, discharge summary, medicine record, nursing chart, and lab report all consistently place the stay on 2026-11-10 to 2026-11-12. This indicates a paperwork date error on the bill; ask the hospital for a corrected bill."
+    },
+    "ai_used": true,
+    "warnings": []
+  },
+  {
+    "claim_id": "CA-020",
+    "findings": [
+      {
+        "code": "REUSED_BILL",
+        "summary": "This bill number was already used in CA-012.",
+        "evidence": [
+          {
+            "path": "bill.bill_no",
+            "value": "C-2719"
+          }
+        ],
+        "found_by": "rule"
+      }
+    ],
+    "defences": [
+      {
+        "finding": {
+          "code": "REUSED_BILL",
+          "summary": "This bill number was already used in CA-012.",
+          "evidence": [
+            {
+              "path": "bill.bill_no",
+              "value": "C-2719"
+            }
+          ],
+          "found_by": "rule"
+        },
+        "status": "standing",
+        "reason": "No innocent explanation found in the records.",
+        "evidence": [],
+        "argued_by": "rule"
+      }
+    ],
+    "verdict": {
+      "action": "send_to_investigator",
+      "reason": "This bill number was already used in CA-012."
+    },
+    "ai_used": true,
+    "warnings": []
+  }
+]

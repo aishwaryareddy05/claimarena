@@ -1,0 +1,502 @@
+[
+  {
+    "claim_id": "CA-001",
+    "patient": "Kavya Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-002",
+    "patient": "Ramesh Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "innocent_family_phone",
+    "expected_action": "looks_fine",
+    "why": "Husband and wife share one phone. That alone is not suspicious: different illnesses, bills, vital signs and bank accounts.",
+    "key_evidence": "admission_form.note names the spouse"
+  },
+  {
+    "claim_id": "CA-003",
+    "patient": "Rekha Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-004",
+    "patient": "Bhavani Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "innocent_total_slip",
+    "expected_action": "ask_for_document",
+    "why": "The bill total is Rs 900 more than its items: a small adding mistake.",
+    "key_evidence": "bill.items add up to Rs 57,000; bill.total says Rs 57,900. Care records are complete"
+  },
+  {
+    "claim_id": "CA-005",
+    "patient": "Farhan Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-006",
+    "patient": "Padma Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-007",
+    "patient": "Kiran Sample",
+    "split": "practice",
+    "truth": "fake",
+    "type": "ghost_patient_group",
+    "expected_action": "send_to_investigator",
+    "why": "Three unrelated patients share a phone, a bank account and identical vital signs on every day. Each file looks normal alone.",
+    "key_evidence": "patient.phone, patient.bank_account_ref and nursing_chart match across 3 claims"
+  },
+  {
+    "claim_id": "CA-008",
+    "patient": "Venkatesh Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "innocent_name_typo",
+    "expected_action": "looks_fine",
+    "why": "Two letters are swapped in the name on the bill. Everything else matches.",
+    "key_evidence": "policy.insured_name and admission_form.patient_name match"
+  },
+  {
+    "claim_id": "CA-009",
+    "patient": "Anita Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-010",
+    "patient": "Shalini Sample",
+    "split": "practice",
+    "truth": "fake",
+    "type": "longer_stay_than_real",
+    "expected_action": "send_to_investigator",
+    "why": "Bill charges 6 days, but medicines and nursing records cover only 3, with no explanation.",
+    "key_evidence": "medicine_record and nursing_chart have 3 days; bill.days_charged is 6"
+  },
+  {
+    "claim_id": "CA-011",
+    "patient": "Latha Demo",
+    "split": "practice",
+    "truth": "fake",
+    "type": "ghost_patient_group",
+    "expected_action": "send_to_investigator",
+    "why": "Three unrelated patients share a phone, a bank account and identical vital signs on every day. Each file looks normal alone.",
+    "key_evidence": "patient.phone, patient.bank_account_ref and nursing_chart match across 3 claims"
+  },
+  {
+    "claim_id": "CA-012",
+    "patient": "Imran Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-013",
+    "patient": "Geeta Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "innocent_family_phone",
+    "expected_action": "looks_fine",
+    "why": "Husband and wife share one phone. That alone is not suspicious: different illnesses, bills, vital signs and bank accounts.",
+    "key_evidence": "admission_form.note names the spouse"
+  },
+  {
+    "claim_id": "CA-014",
+    "patient": "Sameer Demo",
+    "split": "practice",
+    "truth": "fake",
+    "type": "ghost_patient_group",
+    "expected_action": "send_to_investigator",
+    "why": "Three unrelated patients share a phone, a bank account and identical vital signs on every day. Each file looks normal alone.",
+    "key_evidence": "patient.phone, patient.bank_account_ref and nursing_chart match across 3 claims"
+  },
+  {
+    "claim_id": "CA-015",
+    "patient": "Ravi Demo",
+    "split": "practice",
+    "truth": "fake",
+    "type": "longer_stay_than_real",
+    "expected_action": "send_to_investigator",
+    "why": "Bill charges 5 days, but medicines and nursing records cover only 2, with no explanation.",
+    "key_evidence": "medicine_record and nursing_chart have 2 days; bill.days_charged is 5"
+  },
+  {
+    "claim_id": "CA-016",
+    "patient": "Suresh Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-017",
+    "patient": "Mohan Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-018",
+    "patient": "Joseph Sample",
+    "split": "practice",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-019",
+    "patient": "Lakshmi Demo",
+    "split": "practice",
+    "truth": "honest",
+    "type": "innocent_wrong_bill_date",
+    "expected_action": "ask_for_document",
+    "why": "Bill is dated a month early, but every other record shows 10-12 November.",
+    "key_evidence": "admission_form, discharge_summary, nursing_chart and medicine_record all agree"
+  },
+  {
+    "claim_id": "CA-020",
+    "patient": "Naseema Sample",
+    "split": "practice",
+    "truth": "fake",
+    "type": "reused_bill",
+    "expected_action": "send_to_investigator",
+    "why": "Reuses the bill number and every bill item of an earlier claim by a different patient.",
+    "key_evidence": "same bill_no as Imran Demo's claim"
+  },
+  {
+    "claim_id": "CA-021",
+    "patient": "Harish Demo",
+    "split": "exam",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-022",
+    "patient": "Arjun Sample",
+    "split": "exam",
+    "truth": "honest",
+    "type": "innocent_own_medicines",
+    "expected_action": "looks_fine",
+    "why": "Hospital medicines cover 2 of 5 days, but the summary explains why, only 2 days were billed and the nursing chart covers all 5.",
+    "key_evidence": "discharge_summary.note, bill medicine qty 2, nursing_chart 5 days"
+  },
+  {
+    "claim_id": "CA-023",
+    "patient": "Meena Demo",
+    "split": "exam",
+    "truth": "honest",
+    "type": "innocent_missing_page",
+    "expected_action": "ask_for_document",
+    "why": "One day is missing from the nursing chart, but medicine was given that day.",
+    "key_evidence": "medicine_record covers 10 November"
+  },
+  {
+    "claim_id": "CA-024",
+    "patient": "Usha Sample",
+    "split": "exam",
+    "truth": "fake",
+    "type": "treatment_does_not_match_illness",
+    "expected_action": "send_to_investigator",
+    "why": "Admitted and tested for a stomach infection, but billed for fracture surgery with no X-ray or injury.",
+    "key_evidence": "admission_form.complaint and lab_reports versus bill item"
+  },
+  {
+    "claim_id": "CA-025",
+    "patient": "Vikram Demo",
+    "split": "exam",
+    "truth": "fake",
+    "type": "altered_bill_amount",
+    "expected_action": "send_to_investigator",
+    "why": "The submitted bill is Rs 1,00,000 more than the hospital's own copy of the same bill.",
+    "key_evidence": "hospital_ledger_copy.total versus bill.total"
+  },
+  {
+    "claim_id": "CA-026",
+    "patient": "Divya Sample",
+    "split": "exam",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-027",
+    "patient": "Sunita Demo",
+    "split": "exam",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-028",
+    "patient": "Naveen Sample",
+    "split": "exam",
+    "truth": "honest",
+    "type": "innocent_day_counting",
+    "expected_action": "looks_fine",
+    "why": "Bill charges 4 days for a 3-night stay because this hospital counts both end days, as the bill states.",
+    "key_evidence": "bill.note"
+  },
+  {
+    "claim_id": "CA-029",
+    "patient": "Dinesh Demo",
+    "split": "exam",
+    "truth": "fake",
+    "type": "reused_bill",
+    "expected_action": "send_to_investigator",
+    "why": "Reuses the bill number and every bill item of an earlier claim by a different patient.",
+    "key_evidence": "same bill_no as Harish Demo's claim"
+  },
+  {
+    "claim_id": "CA-030",
+    "patient": "Prakash Demo",
+    "split": "exam",
+    "truth": "fake",
+    "type": "longer_stay_than_real",
+    "expected_action": "send_to_investigator",
+    "why": "Bill charges 6 days, but medicines and nursing records cover only 2, with no explanation.",
+    "key_evidence": "medicine_record and nursing_chart have 2 days; bill.days_charged is 6"
+  },
+  {
+    "claim_id": "CA-031",
+    "patient": "Uday Sample",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "another_patients_record",
+    "expected_action": "send_to_investigator",
+    "why": "The discharge note describes a different patient.",
+    "key_evidence": "discharge_summary.note versus patient"
+  },
+  {
+    "claim_id": "CA-032",
+    "patient": "Kabir Sample",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "innocent_extra_test",
+    "expected_action": "looks_fine",
+    "why": "A negative test for another illness is routine.",
+    "key_evidence": "lab_reports"
+  },
+  {
+    "claim_id": "CA-033",
+    "patient": "Omkar Sample",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "different_admission_date",
+    "expected_action": "send_to_investigator",
+    "why": "The admission form gives a different admission date from every other record.",
+    "key_evidence": "admission_form.admitted_on"
+  },
+  {
+    "claim_id": "CA-034",
+    "patient": "Deepak Demo",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-035",
+    "patient": "Radha Demo",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "different_operation",
+    "expected_action": "send_to_investigator",
+    "why": "The operation billed is not the one the doctor recorded.",
+    "key_evidence": "bill item versus discharge_summary.treatment"
+  },
+  {
+    "claim_id": "CA-036",
+    "patient": "Asha Sample",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-037",
+    "patient": "Lavanya Demo",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "wrong_test_report",
+    "expected_action": "send_to_investigator",
+    "why": "The test report belongs to a different illness.",
+    "key_evidence": "lab_reports versus diagnosis"
+  },
+  {
+    "claim_id": "CA-038",
+    "patient": "Bala Demo",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-039",
+    "patient": "Gopal Demo",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "innocent_second_illness",
+    "expected_action": "looks_fine",
+    "why": "A second injury is written in the discharge summary.",
+    "key_evidence": "discharge_summary.note"
+  },
+  {
+    "claim_id": "CA-040",
+    "patient": "Neha Demo",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "different_admission_date",
+    "expected_action": "send_to_investigator",
+    "why": "The admission form gives a different admission date from every other record.",
+    "key_evidence": "admission_form.admitted_on"
+  },
+  {
+    "claim_id": "CA-041",
+    "patient": "Chitra Sample",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-042",
+    "patient": "Qasim Sample",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "not_admitted",
+    "expected_action": "send_to_investigator",
+    "why": "The discharge note says the patient was not kept in hospital, but days of stay are billed.",
+    "key_evidence": "discharge_summary.note"
+  },
+  {
+    "claim_id": "CA-043",
+    "patient": "Jaya Demo",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "innocent_changed_plan",
+    "expected_action": "looks_fine",
+    "why": "The changed plan is written down.",
+    "key_evidence": "discharge_summary.note"
+  },
+  {
+    "claim_id": "CA-044",
+    "patient": "Tara Demo",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "another_patients_record",
+    "expected_action": "send_to_investigator",
+    "why": "The discharge note describes a different patient.",
+    "key_evidence": "discharge_summary.note versus patient"
+  },
+  {
+    "claim_id": "CA-045",
+    "patient": "Elena Sample",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "clean",
+    "expected_action": "looks_fine",
+    "why": "All records agree.",
+    "key_evidence": ""
+  },
+  {
+    "claim_id": "CA-046",
+    "patient": "Hema Sample",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "innocent_advance_payment",
+    "expected_action": "looks_fine",
+    "why": "The difference is the advance, as the bill note says.",
+    "key_evidence": "bill.note"
+  },
+  {
+    "claim_id": "CA-047",
+    "patient": "Priya Demo",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "not_admitted",
+    "expected_action": "send_to_investigator",
+    "why": "The discharge note says the patient was not kept in hospital, but days of stay are billed.",
+    "key_evidence": "discharge_summary.note"
+  },
+  {
+    "claim_id": "CA-048",
+    "patient": "Ishaan Demo",
+    "split": "exam2",
+    "truth": "honest",
+    "type": "innocent_early_complaint",
+    "expected_action": "looks_fine",
+    "why": "Admitted with fever. Dengue was confirmed by the test.",
+    "key_evidence": "lab_reports"
+  },
+  {
+    "claim_id": "CA-049",
+    "patient": "Manoj Sample",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "wrong_test_report",
+    "expected_action": "send_to_investigator",
+    "why": "The test report belongs to a different illness.",
+    "key_evidence": "lab_reports versus diagnosis"
+  },
+  {
+    "claim_id": "CA-050",
+    "patient": "Sanjay Sample",
+    "split": "exam2",
+    "truth": "fake",
+    "type": "different_operation",
+    "expected_action": "send_to_investigator",
+    "why": "The operation billed is not the one the doctor recorded.",
+    "key_evidence": "bill item versus discharge_summary.treatment"
+  }
+]

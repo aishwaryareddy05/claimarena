@@ -1,0 +1,104 @@
+[
+  {
+    "round": 0,
+    "caught": 62.666666666666664,
+    "caught_low": 62.5,
+    "caught_high": 63.333333333333336,
+    "honest": 2.02,
+    "honest_low": 1.6,
+    "honest_high": 2.3,
+    "by_type": {
+      "short_records": 100.0,
+      "reused_bill": 100.0,
+      "ghost_group": 100.0,
+      "same_bill_new_number": 0.0,
+      "extra_medicines": 1.3333333333333333,
+      "copied_care_record": 0.0
+    }
+  },
+  {
+    "round": 1,
+    "caught": 92.16666666666666,
+    "caught_low": 83.33333333333333,
+    "caught_high": 96.66666666666667,
+    "honest": 3.7800000000000002,
+    "honest_low": 1.6,
+    "honest_high": 4.9,
+    "by_type": {
+      "short_records": 100.0,
+      "reused_bill": 100.0,
+      "ghost_group": 100.0,
+      "same_bill_new_number": 100.0,
+      "extra_medicines": 68.0,
+      "copied_care_record": 69.33333333333333
+    }
+  },
+  {
+    "round": 2,
+    "caught": 95.33333333333333,
+    "caught_low": 93.33333333333333,
+    "caught_high": 97.5,
+    "honest": 3.7399999999999998,
+    "honest_low": 2.6,
+    "honest_high": 5.4,
+    "by_type": {
+      "short_records": 100.0,
+      "reused_bill": 100.0,
+      "ghost_group": 100.0,
+      "same_bill_new_number": 100.0,
+      "extra_medicines": 77.33333333333333,
+      "copied_care_record": 85.33333333333333
+    }
+  },
+  {
+    "round": 3,
+    "caught": 95.33333333333333,
+    "caught_low": 92.5,
+    "caught_high": 98.33333333333333,
+    "honest": 3.7,
+    "honest_low": 2.3,
+    "honest_high": 4.9,
+    "by_type": {
+      "short_records": 100.0,
+      "reused_bill": 100.0,
+      "ghost_group": 100.0,
+      "same_bill_new_number": 100.0,
+      "extra_medicines": 70.66666666666667,
+      "copied_care_record": 92.0
+    }
+  },
+  {
+    "round": 4,
+    "caught": 95.66666666666666,
+    "caught_low": 94.16666666666667,
+    "caught_high": 97.5,
+    "honest": 3.6399999999999997,
+    "honest_low": 2.7,
+    "honest_high": 4.3,
+    "by_type": {
+      "short_records": 100.0,
+      "reused_bill": 100.0,
+      "ghost_group": 100.0,
+      "same_bill_new_number": 100.0,
+      "extra_medicines": 76.0,
+      "copied_care_record": 89.33333333333333
+    }
+  },
+  {
+    "round": 5,
+    "caught": 96.0,
+    "caught_low": 94.16666666666667,
+    "caught_high": 98.33333333333333,
+    "honest": 3.54,
+    "honest_low": 2.6,
+    "honest_high": 3.9,
+    "by_type": {
+      "short_records": 100.0,
+      "reused_bill": 100.0,
+      "ghost_group": 100.0,
+      "same_bill_new_number": 100.0,
+      "extra_medicines": 77.33333333333333,
+      "copied_care_record": 90.66666666666667
+    }
+  }
+]
