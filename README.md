@@ -11,7 +11,7 @@ They question each other, change their minds and vote. **A person always makes t
 ![Tests](https://img.shields.io/badge/tests-58_passing-brightgreen.svg)
 ![Data](https://img.shields.io/badge/claims-all_invented-orange.svg)
 
-### 🔗 [Open the demo](https://aishwaryareddy05.github.io/claimarena/) and watch saved discussions
+### 🔗 [Open the demo](https://aishwaryareddy05.github.io/claimarena/) and try it live
 
 <a href="https://aishwaryareddy05.github.io/claimarena/"><img src="docs/screenshot.png" width="90%" alt="Four agents on the left with their opinions, and their discussion about a claim on the right"/></a>
 
@@ -212,7 +212,7 @@ sequenceDiagram
 flowchart TB
     subgraph screen ["🖥️ Screen"]
         page["<b>Web page</b><br/>web/page.html"]
-        saved["<b>Saved demo</b><br/>docs/index.html"]
+        saved["<b>Public page</b><br/>docs/index.html"]
     end
     subgraph app ["⚙️ App"]
         server["<b>Live server</b><br/>live_app.py"]
@@ -235,6 +235,7 @@ flowchart TB
     llm(["☁️ DeepSeek V4.1 Flash<br/>on Fireworks"])
 
     page <--> server
+    saved <--> server
     server --> arena
     arena --> room
     room --> proof
@@ -456,7 +457,7 @@ python live_app.py           # opens http://localhost:8420
 | `python fresh_test.py out.json 12` | 24 new fakes and 12 new honest claims | Yes |
 | `python evaluate.py` | Scores the saved discussions | No |
 | `python prove_model.py` | Opens the pattern model, follows one tree, trains it again | No |
-| `python build_demo.py` | Rebuilds the hosted demo, `docs/index.html` | No |
+| `python build_demo.py` | Rebuilds the public page, `docs/index.html` | No |
 | `python -m pytest` | Runs the 58 tests | No |
 
 ### Put the live team online
