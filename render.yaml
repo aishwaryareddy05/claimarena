@@ -1,0 +1,25 @@
+# The public live server. Render asks for the AI key and keeps it secret.
+services:
+  - type: web
+    name: claimarena-live
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-live.txt
+    startCommand: python live_app.py
+    healthCheckPath: /health
+    envVars:
+      - key: CLAIMARENA_API_KEY
+        sync: false
+      - key: CLAIMARENA_MODEL
+        value: accounts/fireworks/routers/deepseek-v4p1-flash-1214-us
+      - key: CLAIMARENA_BASE_URL
+        value: https://api.fireworks.ai/inference/v1
+      - key: CLAIMARENA_PUBLIC
+        value: "1"
+      - key: CLAIMARENA_ORIGIN
+        value: https://aishwaryareddy05.github.io
+      - key: CLAIMARENA_HOME
+        value: https://aishwaryareddy05.github.io/claimarena/
+      - key: PYTHON_VERSION
+        value: 3.13.5

@@ -1,5 +1,6 @@
 """Puts saved team discussions into the demo page:  python build_demo.py"""
 import json
+import os
 from pathlib import Path
 
 from claimarena.loader import load_claims
@@ -16,6 +17,9 @@ SHOW = [("exam2", "CA-049", STOPPED, "The test for the wrong illness", ""),
         ("practice", "CA-019", HONEST, "A bill with the wrong month", "This claim was honest. The bill had a typing slip, so asking for a corrected bill was the right step."),
         ("exam2", "CA-039", FAILED, "An honest patient questioned without need", "This claim was honest. His fall and surgery are written in the discharge note, and the team should have accepted that."),
         ("fresh", 21, FAILED, "A fake that got through", "This claim was changed by the Fraudster: the bill charges for 4 days of medicine, but the record shows 5. Nobody compared the two.")]
+
+
+LIVE_SERVER = ""  # the address of the public live server. Empty: the page only replays saved discussions
 
 
 def training() -> dict:
@@ -42,4 +46,4 @@ def saved_cases() -> list[dict]:
 
 
 if __name__ == "__main__":
-    Path("docs/index.html").write_text(page(dict(cases=saved_cases(), training=training())), encoding="utf-8")
+    Path("docs/index.html").write_text(page(dict(cases=saved_cases(), training=training(), server=os.getenv("CLAIMARENA_LIVE_SERVER", LIVE_SERVER))), encoding="utf-8")

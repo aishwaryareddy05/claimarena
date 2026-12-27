@@ -80,3 +80,16 @@ def test_whatever_a_visitor_changes_another_paper_still_tells_the_truth(tmp_path
     assert str(raw["patient"]["age"]) in raw["discharge_summary"]["note"]
     new = apply_edits(raw, [Edit(path="bill.items.4.rate", value=raw["bill"]["items"][4]["rate"] + 25000)], keep_ledger=True)
     assert new["bill"]["total"] == raw["bill"]["total"] + 25000 and new["hospital_ledger_copy"] == raw["hospital_ledger_copy"]
+
+
+def test_a_public_server_stops_at_its_limits():
+    import live_app
+    clock = [1_800_000_000.0]
+    limits = live_app.Limits(now=lambda: clock[0])
+    assert all(limits.refuse("a", 0) == "" for _ in range(live_app.CLAIMS_AN_HOUR_EACH))
+    assert "this hour" in limits.refuse("a", 0) and limits.refuse("b", 0) == ""
+    assert "Today's limit" in limits.refuse("c", live_app.AI_CALLS_A_DAY)
+    limits.claims = live_app.CLAIMS_A_DAY
+    assert "Today's limit" in limits.refuse("d", 0)
+    clock[0] += 86400
+    assert limits.refuse("a", 5000) == ""
